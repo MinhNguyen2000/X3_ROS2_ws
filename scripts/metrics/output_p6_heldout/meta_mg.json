@@ -1,0 +1,58 @@
+{
+  "script": "scripts/metrics/p6_heldout.py",
+  "code_commit": "04cc202+dirty",
+  "generated": "2026-11-11T13:16:29",
+  "n_boot": 10000,
+  "bootstrap_rng_seed": 0,
+  "tuned": "t75",
+  "gains": {
+    "default": {
+      "k_att": 10.0,
+      "att_cap": 10.0,
+      "k_rep": 0.3,
+      "d_safe": 1.0,
+      "k_v": 1.0,
+      "k_w": 3.0
+    },
+    "tuned": {
+      "k_att": 21.205147245073306,
+      "att_cap": 3.5050783032501176,
+      "k_rep": 0.06440775856298206,
+      "d_safe": 0.6286279684070002,
+      "k_v": 0.3796020009110953,
+      "k_w": 3.383000596034297
+    }
+  },
+  "multigoal": {
+    "meta": {
+      "default": {
+        "manifest": "scripts/batch_runs/manifest_p6_heldout_default.csv",
+        "rows": 35,
+        "ok": 35,
+        "not_ok": 0,
+        "code_state": [
+          "04cc202+apf_node:072cb1be1f [goal_tolerance:=0.3 obstacle_tolerance:=0.21 max_lin_vel:=0.5 max_angular_vel:=1.0 goal_timeout:=60.0 d_safe:=1.0 n_ray_groups:=18 k_att:=10.0 k_rep:=0.3 att_cap:=10.0 k_v:=1.0 k_w:=3.0]"
+        ]
+      },
+      "tuned": {
+        "manifest": "scripts/batch_runs/manifest_p6_heldout_tuned.csv",
+        "rows": 35,
+        "ok": 35,
+        "not_ok": 0,
+        "code_state": [
+          "04cc202+apf_node:072cb1be1f [goal_tolerance:=0.3 obstacle_tolerance:=0.21 max_lin_vel:=0.5 max_angular_vel:=1.0 goal_timeout:=60.0 d_safe:=0.6286279684070002 n_ray_groups:=18 k_att:=21.205147245073306 k_rep:=0.06440775856298206 att_cap:=3.5050783032501176 k_v:=0.3796020009110953 k_w:=3.383000596034297]"
+        ]
+      }
+    },
+    "issues": {
+      "default": [],
+      "tuned": []
+    },
+    "paired": {
+      "runs": 35,
+      "tuned_more": 0,
+      "default_more": 5,
+      "equal": 30
+    }
+  }
+}
