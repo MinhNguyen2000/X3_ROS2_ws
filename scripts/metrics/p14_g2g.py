@@ -9,10 +9,14 @@ Kinds:
   - a1_final: TD3_011<seed>_1500; a1_best: the MuJoCo-selected checkpoint per seed (BEST below); a policy that
     is both counts in both rows, as extract_leg_metrics.py does;
   - apf_rerun: APF_run1..5, one unit per repeat; direct_final_rerun: TD3_00396_1000 to TD3_00405_1000.
+  - A2 batch (notes/a2_g2g_protocol_20261113.md): a2dir_final TD3_012<seed>_1500, a2ad_final TD3_014<seed>_1500,
+    apf_a2_rerun APF_a2_run1..5 (APF rerun alongside the A2 batch). With scipy available, a two-sided Mann-Whitney U
+    test over units is written to mwu.csv for the protocol's pairs.
 The published units (scripts/metrics/output/g2g_units.csv, kinds apf and direct_final) are added to the summary
 as apf_paper and direct_final_paper when that file exists. Units with an incomplete CSV are left out and listed.
 
 Usage: scripts/metrics/p14_g2g.py [--out scripts/metrics/output_p14_g2g] [--n-boot 10000]
+(run with ~/ROS2_DRL_Navigation/.venv/bin/python for the Mann-Whitney U test; the system scipy fails on numpy 2)
 """
 import argparse
 import datetime
@@ -32,9 +36,13 @@ BEST = {'101': '1300', '102': '1500', '103': '1400'}     # notes/a1_eval_protoco
 
 
 def kinds_of(unit):
+    if unit.startswith('APF_a2_'):
+        return 'apf', ['apf_a2_rerun']
     if unit.startswith('APF_'):
         return 'apf', ['apf_rerun']
     _, sid, ckpt = unit.split('_')
+    if sid.startswith('012') or sid.startswith('014'):
+        return ('a2dir', ['a2dir_final']) if sid.startswith('012') else ('a2ad', ['a2ad_final'])
     if sid.startswith('011'):
         seed = sid[2:]
         return 'a1', [k for k, hit in (('a1_final', ckpt == '1500'), ('a1_best', BEST.get(seed) == ckpt)) if hit]
@@ -101,6 +109,22 @@ def main():
     for name, df in {'p14_g2g_trials.csv': trials, 'p14_g2g_units.csv': units_all,
                      'p14_g2g_summary.csv': summary}.items():
         df.to_csv(os.path.join(args.out, name), index=False, float_format='%.6g')
+    mwu = []
+    try:
+        from scipy.stats import mannwhitneyu
+        pairs = [('a2dir_final', 'apf_a2_rerun'), ('a2ad_final', 'apf_a2_rerun'),
+                 ('a2ad_final', 'a2dir_final')]          # notes/a2_g2g_protocol_20261113.md
+        for kind, vs in pairs:
+            for m in ('success_rate', 'n_collision', 'spl_geo'):
+                x = units.loc[units['kind'] == kind, m].dropna()
+                y = units.loc[units['kind'] == vs, m].dropna()
+                if len(x) and len(y):
+                    r = mannwhitneyu(x, y, alternative='two-sided')
+                    mwu.append(dict(kind=kind, vs=vs, metric=m, n=len(x), n_vs=len(y), U=r.statistic, p=r.pvalue))
+        if mwu:
+            pd.DataFrame(mwu).to_csv(os.path.join(args.out, 'mwu.csv'), index=False, float_format='%.6g')
+    except Exception as e:      # the system scipy may not load against numpy 2; the test is then skipped
+        print('Mann-Whitney U skipped:', e)
     meta = dict(script='scripts/metrics/p14_g2g.py', code_commit=E.code_commit(),
                 generated=datetime.datetime.now().isoformat(timespec='seconds'), data=DATA,
                 complete_units=sorted(trials['unit'].unique().tolist()), incomplete_units=incomplete,
@@ -108,6 +132,8 @@ def main():
     json.dump(meta, open(os.path.join(args.out, 'meta.json'), 'w'), indent=2)
 
     print(json.dumps({k: meta[k] for k in ('code_commit', 'complete_units', 'incomplete_units')}))
+    if mwu:
+        print(pd.DataFrame(mwu).to_string(index=False))
     pd.set_option('display.width', 200)
     s = summary.assign(v=lambda d: d.apply(lambda r: f"{r['median']:.4g} [{r['q1']:.4g}, {r['q3']:.4g}]", axis=1))
     print(s.pivot(index='kind', columns='metric', values='v')[[m for m in metrics if m in set(s['metric'])]]

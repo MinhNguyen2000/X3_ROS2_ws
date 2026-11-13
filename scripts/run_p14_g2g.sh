@@ -6,6 +6,9 @@
 # (never deleted) and rerun. A watchdog kills a batch that adds no trial for 20 minutes.
 # Runs inside the dev container; on the host: docker exec relaxed_shaw bash <worktree>/scripts/run_p14_g2g.sh [stage]
 # Stages: a1_final, apf, a1_best, paper, all (in that order), or a single unit name (e.g. TD3_01101_1500, APF_run3).
+# Stage a2 (not part of "all"; protocol: personal_hub notes/a2_g2g_protocol_20261113.md): A2 direct Final
+# (TD3_012xx_1500), asymmetric delta Final (TD3_014xx_1500) and a fresh APF rerun (APF_a2_run1..5), interleaved;
+# TD3_01401_1500 first as the smoke test.
 WT=$(cd "$(dirname "$0")/.." && pwd)
 OUT_ROOT=$WT/trial_results_p14
 N_GOALS=139
@@ -13,14 +16,19 @@ STAGE=${1:-all}
 source /opt/ros/humble/setup.bash && source "$WT/install/setup.bash"   # ROS setup files fail under set -u
 set -u
 export ROS_DOMAIN_ID=66 ROS_LOCALHOST_ONLY=0 LIDAR_TYPE=x3 GZ_HEADLESS=1
+unset ROS_DISCOVERY_SERVER   # the devcontainer points it at the server the robot uses (tasks.md P2, 2026-11-13)
 export IGN_GAZEBO_RESOURCE_PATH=$WT/install/x3_description/share:${IGN_GAZEBO_RESOURCE_PATH:-}
 
 A1_FINAL="TD3_01101_1500 TD3_01102_1500 TD3_01103_1500"
 APF="APF_run1 APF_run2 APF_run3 APF_run4 APF_run5"
 A1_BEST="TD3_01101_1300 TD3_01103_1400"      # TD3_01102_1500 is both Final and Best
 PAPER=$(for i in $(seq 396 405); do printf 'TD3_00%s_1000 ' "$i"; done)
+A2="TD3_01401_1500 APF_a2_run1 TD3_01201_1500 TD3_01202_1500 TD3_01402_1500 APF_a2_run2 TD3_01203_1500 TD3_01403_1500
+ TD3_01204_1500 TD3_01404_1500 APF_a2_run3 TD3_01205_1500 TD3_01405_1500 TD3_01206_1500 TD3_01406_1500 APF_a2_run4
+ TD3_01207_1500 TD3_01407_1500 TD3_01208_1500 TD3_01408_1500 APF_a2_run5 TD3_01209_1500 TD3_01409_1500 TD3_01210_1500
+ TD3_01410_1500"
 case $STAGE in
-    a1_final) UNITS=$A1_FINAL ;; apf) UNITS=$APF ;; a1_best) UNITS=$A1_BEST ;; paper) UNITS=$PAPER ;;
+    a1_final) UNITS=$A1_FINAL ;; apf) UNITS=$APF ;; a1_best) UNITS=$A1_BEST ;; paper) UNITS=$PAPER ;; a2) UNITS=$A2 ;;
     all) UNITS="$A1_FINAL $APF $A1_BEST $PAPER" ;; *) UNITS=$STAGE ;;
 esac
 
@@ -75,6 +83,11 @@ for unit in $UNITS; do
     case $unit in
         APF_*) args="--planner APF" ;;
         TD3_011*) args="--planner DRL --model $unit --planner-param control_rate:=10.0" ;;
+        TD3_012*) args="--planner DRL --model $unit --planner-param control_rate:=10.0 --planner-param action_mode:=direct" ;;
+        TD3_014*) args="--planner DRL --model $unit"
+                  for x in control_rate:=10.0 action_mode:=delta delta_act_linear:=0.1 delta_act_angular:=0.1 \
+                           delta_act_scale_linear:=1.0 delta_act_scale_angular:=1.0 delta_down:=0.2; do
+                      args+=" --planner-param $x"; done ;;
         TD3_*) args="--planner DRL --model $unit" ;;
     esac
     teardown
