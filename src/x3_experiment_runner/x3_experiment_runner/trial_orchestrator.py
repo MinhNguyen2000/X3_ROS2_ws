@@ -725,8 +725,9 @@ class TrialOrchestrator(Node):
 def parse_arguments():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--world_name", default="world_1", help="Gazebo world name", 
-        choices=["world_1", "world_2", "world_3", "world_4", "world_5"]
+        "--world_name", default="world_1",
+        help="Gazebo world name; goals/goals_<world_name>.json must exist (world_1 to world_5, "
+             "world_tune2_g2g for the P6 round-2 tuning set)"
     )
     parser.add_argument("--agent_name", default="agent0")
     parser.add_argument("--planner", required=True, choices=["DRL", "APF"])
@@ -754,6 +755,8 @@ def main():
 
     pkg_dir = get_package_share_directory("x3_experiment_runner")
     goals_path = os.path.join(pkg_dir, "goals", f"goals_{args.world_name}.json")
+    if not os.path.isfile(goals_path):
+        raise SystemExit(f"no goal set for world {args.world_name!r}: {goals_path} does not exist")
     goals = load_goals(goals_path)
 
     cfg = TrialConfig(
