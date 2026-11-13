@@ -7,6 +7,7 @@ selection). Needs optuna, so run it with the ROS2_DRL_Navigation venv:
 Commands:
     dry-run   print the plan (ranges, enqueued trials, the commands of trial 0) and run nothing
     search    run the study: trial 0 = defaults (the reference), trials 1 and 2 = hybrids, then TPE trials
+              (--max-new 1 runs only trial 0, the first live run and the time measurement)
     select    rerun the 3 best feasible trials 3 times each and pick the final gain set (protocol "Selection")
 Each trial runs the 7 multi-goal tuning worlds (scripts/batch_multigoal.py, one run each) and the goal-to-goal
 tuning set (scripts/run_p6r2_g2g.sh), inside the dev container, and stops at the first violation (collision; fewer
@@ -169,10 +170,12 @@ def make_study():
     return study
 
 
-def search(runner=run_trial):
+def search(runner=run_trial, max_new=None):
     study = make_study()
     done = len([t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE])
     n = len(ENQUEUED) + SAMPLED - done
+    if max_new is not None:
+        n = min(n, max_new)
     log(f'study {STUDY}: {done} trials complete, running {max(n, 0)} more (budget {MAX_HOURS} h)')
     if n > 0:
         study.optimize(make_objective(runner), n_trials=n, timeout=MAX_HOURS * 3600)
@@ -239,11 +242,13 @@ def dry_run():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument('command', choices=['dry-run', 'search', 'select'])
+    ap.add_argument('--max-new', type=int, default=None,
+                    help='search: run at most this many new trials in this invocation (1 = only the defaults trial 0)')
     args = ap.parse_args()
     if args.command == 'dry-run':
         return dry_run()
     guard()
-    {'search': search, 'select': select}[args.command]()
+    search(max_new=args.max_new) if args.command == 'search' else select()
 
 
 if __name__ == '__main__':

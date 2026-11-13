@@ -52,6 +52,16 @@ class Plan(unittest.TestCase):
                 self.assertTrue(T.SPACE[k][0] <= v <= T.SPACE[k][1])
         self.assertEqual(study.trials[0].user_attrs['label'], 't000')
 
+    def test_max_new_runs_only_the_defaults_first(self):
+        r = fake()
+        study = T.search(runner=r, max_new=1)
+        self.assertEqual([c[0] for c in r.calls], ['t000'])
+        done = [t for t in study.trials if t.state.name == 'COMPLETE']
+        self.assertEqual(len(done), 1)                                   # trials 1 and 2 stay enqueued
+        r2 = fake()
+        T.search(runner=r2)                                              # the rest continues from trial 1
+        self.assertEqual(r2.calls[0][0], 't001')
+
     def test_search_resumes_without_repeating(self):
         T.search(runner=fake())
         r2 = fake()
