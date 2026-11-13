@@ -1,0 +1,178 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-09-25-54-225119-controlslab-GWB119-462862
+[INFO] [launch]: Default logging verbosity is set to INFO
+Rendered ros2_control YAML file at /tmp/agent0_controllers.yaml
+[INFO] [robot_state_publisher-1]: process started with pid [462898]
+[INFO] [ign gazebo-2]: process started with pid [462900]
+[INFO] [create-3]: process started with pid [462902]
+[INFO] [odom_offset_node.py-4]: process started with pid [462905]
+[INFO] [parameter_bridge-5]: process started with pid [462907]
+[INFO] [spawner-6]: process started with pid [462909]
+[INFO] [spawner-7]: process started with pid [462911]
+[INFO] [odom_to_vel_raw_node.py-8]: process started with pid [462913]
+[INFO] [rf2o_laser_odometry_node-9]: process started with pid [462915]
+[INFO] [covariance_filter_node-10]: process started with pid [462917]
+[INFO] [ekf_node-11]: process started with pid [462919]
+[rf2o_laser_odometry_node-9] [WARN] [1794576354.491159265] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-11] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[create-3] [INFO] [1794576354.508583733] [agent0.ros_gz_sim]: Requesting list of world names.
+[robot_state_publisher-1] [INFO] [1794576354.519612698] [agent0.robot_state_publisher]: got segment agent0_back_left_wheel
+[robot_state_publisher-1] [INFO] [1794576354.519692021] [agent0.robot_state_publisher]: got segment agent0_back_right_wheel
+[robot_state_publisher-1] [INFO] [1794576354.519700831] [agent0.robot_state_publisher]: got segment agent0_base_footprint
+[robot_state_publisher-1] [INFO] [1794576354.519707129] [agent0.robot_state_publisher]: got segment agent0_base_link
+[robot_state_publisher-1] [INFO] [1794576354.519713065] [agent0.robot_state_publisher]: got segment agent0_camera_link
+[robot_state_publisher-1] [INFO] [1794576354.519718320] [agent0.robot_state_publisher]: got segment agent0_camera_link_optical
+[robot_state_publisher-1] [INFO] [1794576354.519723603] [agent0.robot_state_publisher]: got segment agent0_front_left_wheel
+[robot_state_publisher-1] [INFO] [1794576354.519728910] [agent0.robot_state_publisher]: got segment agent0_front_right_wheel
+[robot_state_publisher-1] [INFO] [1794576354.519734280] [agent0.robot_state_publisher]: got segment agent0_imu_link
+[robot_state_publisher-1] [INFO] [1794576354.519739427] [agent0.robot_state_publisher]: got segment agent0_lidar_link
+[spawner-7] [INFO] [1794576354.651673210] [agent0.spawner_joint_broad]: waiting for service /agent0/controller_manager/list_controllers to become available...
+[odom_to_vel_raw_node.py-8] [INFO] [1794576354.654218998] [agent0.odom_to_vel_raw]: odom_to_vel_raw_node started!!
+[spawner-6] [INFO] [1794576354.668028677] [agent0.spawner_diff_controller]: waiting for service /agent0/controller_manager/list_controllers to become available...
+[covariance_filter_node-10] [INFO] [1794576354.673888319] [agent0.covariance_filter]: Covariance filter node is running
+[odom_offset_node.py-4] [INFO] [1794576354.710374685] [agent0.odom_offset]: odom_offset_node started!!
+[odom_offset_node.py-4] [INFO] [1794576354.710548426] [agent0.odom_offset]: x_offset=-3.0, y_offset=-3.0
+[create-3] [INFO] [1794576354.818856538] [agent0.ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-3] [INFO] [1794576354.829794902] [agent0.ros_gz_sim]: Requested creation of entity.
+[create-3] [INFO] [1794576354.829812433] [agent0.ros_gz_sim]: OK creation of entity.
+[INFO] [create-3]: process has finished cleanly [pid 462902]
+[parameter_bridge-5] [INFO] [1794576355.522268071] [agent0.ros_gz_bridge_ros_control]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1794576355.522970357] [agent0.ros_gz_bridge_ros_control]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/TwistStamped) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1794576355.523697534] [agent0.ros_gz_bridge_ros_control]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1794576355.524226221] [agent0.ros_gz_bridge_ros_control]: Creating GZ->ROS Bridge: [imu_data (gz.msgs.IMU) -> imu/data_raw (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1794576355.524508572] [agent0.ros_gz_bridge_ros_control]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom_OP (nav_msgs/msg/Odometry)] (Lazy 0)
+[ign gazebo-2] [INFO] [1794576356.614164757] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_state_publisher
+[ign gazebo-2] [INFO] [1794576356.614183056] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_description
+[ign gazebo-2] [INFO] [1794576356.960487322] [agent0.gz_ros2_control]: connected to service!! /agent0/robot_state_publisher asking for robot_description
+[ign gazebo-2] [INFO] [1794576356.960738787] [agent0.gz_ros2_control]: Received URDF from param server
+[ign gazebo-2] [INFO] [1794576356.962866634] [agent0.gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[ign gazebo-2] [INFO] [1794576356.962891038] [agent0.gz_ros2_control]: Loading joint: agent0_front_right_joint
+[ign gazebo-2] [INFO] [1794576356.962895170] [agent0.gz_ros2_control]: 	State:
+[ign gazebo-2] [INFO] [1794576356.962898075] [agent0.gz_ros2_control]: 		 velocity
+[ign gazebo-2] [INFO] [1794576356.962900838] [agent0.gz_ros2_control]: 		 position
+[ign gazebo-2] [INFO] [1794576356.962903141] [agent0.gz_ros2_control]: 	Command:
+[ign gazebo-2] [INFO] [1794576356.962905294] [agent0.gz_ros2_control]: 		 velocity
+[ign gazebo-2] [INFO] [1794576356.962911484] [agent0.gz_ros2_control]: Loading joint: agent0_front_left_joint
+[ign gazebo-2] [INFO] [1794576356.962913940] [agent0.gz_ros2_control]: 	State:
+[ign gazebo-2] [INFO] [1794576356.962915957] [agent0.gz_ros2_control]: 		 velocity
+[ign gazebo-2] [INFO] [1794576356.962918011] [agent0.gz_ros2_control]: 		 position
+[ign gazebo-2] [INFO] [1794576356.962920018] [agent0.gz_ros2_control]: 	Command:
+[ign gazebo-2] [INFO] [1794576356.962921829] [agent0.gz_ros2_control]: 		 velocity
+[ign gazebo-2] [INFO] [1794576356.962925994] [agent0.gz_ros2_control]: Loading joint: agent0_back_right_joint
+[ign gazebo-2] [INFO] [1794576356.962928091] [agent0.gz_ros2_control]: 	State:
+[ign gazebo-2] [INFO] [1794576356.962929946] [agent0.gz_ros2_control]: 		 velocity
+[ign gazebo-2] [INFO] [1794576356.962931840] [agent0.gz_ros2_control]: 		 position
+[ign gazebo-2] [INFO] [1794576356.962933651] [agent0.gz_ros2_control]: 	Command:
+[ign gazebo-2] [INFO] [1794576356.962935458] [agent0.gz_ros2_control]: 		 velocity
+[ign gazebo-2] [INFO] [1794576356.962939367] [agent0.gz_ros2_control]: Loading joint: agent0_back_left_joint
+[ign gazebo-2] [INFO] [1794576356.962941458] [agent0.gz_ros2_control]: 	State:
+[ign gazebo-2] [INFO] [1794576356.962943320] [agent0.gz_ros2_control]: 		 velocity
+[ign gazebo-2] [INFO] [1794576356.962945158] [agent0.gz_ros2_control]: 		 position
+[ign gazebo-2] [INFO] [1794576356.962947011] [agent0.gz_ros2_control]: 	Command:
+[ign gazebo-2] [INFO] [1794576356.962948801] [agent0.gz_ros2_control]: 		 velocity
+[ign gazebo-2] [INFO] [1794576356.962977107] [agent0.gz_ros2_control]: Loading sensor: imu_sensor
+[ign gazebo-2] [INFO] [1794576356.962979552] [agent0.gz_ros2_control]: 	State:
+[ign gazebo-2] [WARN] [1794576356.962981923] [agent0.gz_ros2_control]: IMU sensor 'imu_sensor' not found in hardware_info, skipping.
+[ign gazebo-2] [INFO] [1794576356.962998287] [resource_manager]: Initialize hardware 'GazeboSystem' 
+[ign gazebo-2] [INFO] [1794576356.963021161] [resource_manager]: Successful initialization of hardware 'GazeboSystem'
+[ign gazebo-2] [INFO] [1794576356.963035499] [resource_manager]: 'configure' hardware 'GazeboSystem' 
+[ign gazebo-2] [INFO] [1794576356.963037312] [agent0.gz_ros2_control]: System Successfully configured!
+[ign gazebo-2] [INFO] [1794576356.963041001] [resource_manager]: Successful 'configure' of hardware 'GazeboSystem'
+[ign gazebo-2] [INFO] [1794576356.963043744] [resource_manager]: 'activate' hardware 'GazeboSystem' 
+[ign gazebo-2] [INFO] [1794576356.963047047] [resource_manager]: Successful 'activate' of hardware 'GazeboSystem'
+[ign gazebo-2] [INFO] [1794576356.963049560] [agent0.gz_ros2_control]: Loading controller_manager
+[ign gazebo-2] [INFO] [1794576357.156026772] [agent0.controller_manager]: Loading controller 'joint_broad'
+[ign gazebo-2] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-2] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-2] libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+[ign gazebo-2] 
+[spawner-7] [INFO] [1794576357.287699953] [agent0.spawner_joint_broad]: [94mLoaded [1mjoint_broad[0m
+[ign gazebo-2] [INFO] [1794576357.288186335] [agent0.controller_manager]: Loading controller 'diff_controller'
+[ign gazebo-2] [INFO] [1794576357.437730737] [agent0.controller_manager]: Configuring controller 'joint_broad'
+[ign gazebo-2] [INFO] [1794576357.437821038] [agent0.joint_broad]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-6] [INFO] [1794576357.438200624] [agent0.spawner_diff_controller]: [94mLoaded [1mdiff_controller[0m
+[ign gazebo-2] [INFO] [1794576357.441532060] [agent0.controller_manager]: Configuring controller 'diff_controller'
+[spawner-7] [INFO] [1794576357.446781231] [agent0.spawner_joint_broad]: [92mConfigured and activated [1mjoint_broad[0m
+[spawner-6] [INFO] [1794576357.448822057] [agent0.spawner_diff_controller]: [92mConfigured and activated [1mdiff_controller[0m
+[INFO] [spawner-7]: process has finished cleanly [pid 462911]
+[INFO] [spawner-6]: process has finished cleanly [pid 462909]
+[parameter_bridge-5] [INFO] [1794576367.245295229] [agent0.ros_gz_bridge_ros_control]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-11]: sending signal 'SIGINT' to process[ekf_node-11]
+[INFO] [covariance_filter_node-10]: sending signal 'SIGINT' to process[covariance_filter_node-10]
+[INFO] [rf2o_laser_odometry_node-9]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-9]
+[INFO] [odom_to_vel_raw_node.py-8]: sending signal 'SIGINT' to process[odom_to_vel_raw_node.py-8]
+[INFO] [parameter_bridge-5]: sending signal 'SIGINT' to process[parameter_bridge-5]
+[ERROR] [ekf_node-11]: process has died [pid 462919, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_k6ltjbyf --params-file /tmp/launch_params_nn3ku4dy -r odometry/filtered:=odom_ekf'].
+[INFO] [odom_offset_node.py-4]: sending signal 'SIGINT' to process[odom_offset_node.py-4]
+[INFO] [ign gazebo-2]: sending signal 'SIGINT' to process[ign gazebo-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[ERROR] [odom_to_vel_raw_node.py-8]: process has died [pid 462913, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_description/lib/x3_description/odom_to_vel_raw_node.py --ros-args -r __node:=odom_to_vel_raw -r __ns:=/agent0 --params-file /tmp/launch_params_oc3m6qmb'].
+[parameter_bridge-5] [INFO] [1794576422.874153612] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-9] [INFO] [1794576422.874145852] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-11] [INFO] [1794576422.874146953] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1794576422.874155612] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[odom_offset_node.py-4] Traceback (most recent call last):
+[odom_offset_node.py-4]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_description/lib/x3_description/odom_offset_node.py", line 66, in <module>
+[odom_offset_node.py-4]     main()
+[odom_offset_node.py-4]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_description/lib/x3_description/odom_offset_node.py", line 61, in main
+[odom_offset_node.py-4]     rclpy.spin_once(node, timeout_sec=0.1)
+[odom_offset_node.py-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[odom_offset_node.py-4]     executor.spin_once(timeout_sec=timeout_sec)
+[odom_offset_node.py-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[odom_offset_node.py-4]     self._spin_once_impl(timeout_sec)
+[odom_offset_node.py-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[odom_to_vel_raw_node.py-8] Traceback (most recent call last):
+[odom_to_vel_raw_node.py-8]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_description/lib/x3_description/odom_to_vel_raw_node.py", line 42, in <module>
+[odom_to_vel_raw_node.py-8]     main()
+[odom_to_vel_raw_node.py-8]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_description/lib/x3_description/odom_to_vel_raw_node.py", line 36, in main
+[odom_to_vel_raw_node.py-8]     rclpy.spin_once(node, timeout_sec=0.1)
+[odom_to_vel_raw_node.py-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[odom_to_vel_raw_node.py-8]     executor.spin_once(timeout_sec=timeout_sec)
+[odom_to_vel_raw_node.py-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[odom_to_vel_raw_node.py-8]     self._spin_once_impl(timeout_sec)
+[odom_to_vel_raw_node.py-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[odom_to_vel_raw_node.py-8]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[odom_to_vel_raw_node.py-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[odom_to_vel_raw_node.py-8]     return next(self._cb_iter)
+[odom_to_vel_raw_node.py-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[odom_to_vel_raw_node.py-8]     wait_set.wait(timeout_nsec)
+[odom_to_vel_raw_node.py-8] KeyboardInterrupt
+[ERROR] [robot_state_publisher-1]: process has died [pid 462898, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher -r __ns:=/agent0 --params-file /tmp/launch_params_035t6_ai'].
+[ERROR] [odom_offset_node.py-4]: process has died [pid 462905, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_description/lib/x3_description/odom_offset_node.py --ros-args -r __node:=odom_offset -r __ns:=/agent0 --params-file /tmp/launch_params_ktlrslyi'].
+[odom_offset_node.py-4]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[odom_offset_node.py-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[odom_offset_node.py-4]     return next(self._cb_iter)
+[odom_offset_node.py-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 640, in _wait_for_ready_callbacks
+[odom_offset_node.py-4]     context_stack.enter_context(gc.handle)
+[odom_offset_node.py-4]   File "/usr/lib/python3.10/contextlib.py", line 492, in enter_context
+[odom_offset_node.py-4]     result = _cm_type.__enter__(cm)
+[odom_offset_node.py-4] KeyboardInterrupt
+[covariance_filter_node-10] Exception ignored in: <module 'threading' from '/usr/lib/python3.10/threading.py'>
+[covariance_filter_node-10] Traceback (most recent call last):
+[covariance_filter_node-10]   File "/usr/lib/python3.10/threading.py", line 1537, in _shutdown
+[covariance_filter_node-10]     atexit_call()
+[covariance_filter_node-10]   File "/usr/lib/python3.10/concurrent/futures/thread.py", line 27, in _python_exit
+[covariance_filter_node-10]     items = list(_threads_queues.items())
+[covariance_filter_node-10]   File "/usr/lib/python3.10/weakref.py", line 463, in items
+[covariance_filter_node-10]     with _IterationGuard(self):
+[covariance_filter_node-10]   File "/usr/lib/python3.10/_weakrefset.py", line 17, in __init__
+[covariance_filter_node-10]     def __init__(self, weakcontainer):
+[covariance_filter_node-10] KeyboardInterrupt: 
+[rf2o_laser_odometry_node-9] [INFO] [1794576422.879109638] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-5] [INFO] [1794576422.880771577] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ign gazebo-2] [INFO] [1794576422.910242290] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ign gazebo-2] [INFO] [1794576422.910318958] [agent0.controller_manager]: Shutdown request received....
+[ign gazebo-2] [INFO] [1794576422.910367872] [agent0.controller_manager]: Shutting down all controllers in the controller manager.
+[ign gazebo-2] [INFO] [1794576422.910387828] [agent0.controller_manager]: Deactivating controller 'joint_broad'
+[ign gazebo-2] [INFO] [1794576422.910421308] [agent0.controller_manager]: Shutting down controller 'joint_broad'
+[ign gazebo-2] [INFO] [1794576422.910465071] [agent0.controller_manager]: Deactivating controller 'diff_controller'
+[ign gazebo-2] [INFO] [1794576422.910501318] [agent0.controller_manager]: Shutting down controller 'diff_controller'
+[ign gazebo-2] [INFO] [1794576422.910528673] [resource_manager]: 'deactivate' hardware 'GazeboSystem' 
+[ign gazebo-2] [INFO] [1794576422.910544700] [resource_manager]: Successful 'deactivate' of hardware 'GazeboSystem'
+[ign gazebo-2] [INFO] [1794576422.910548291] [resource_manager]: 'shutdown' hardware 'GazeboSystem' 
+[ign gazebo-2] [INFO] [1794576422.910554901] [resource_manager]: Successful 'shutdown' of hardware 'GazeboSystem'
+[ign gazebo-2] [INFO] [1794576422.910558734] [agent0.controller_manager]: Shutting down the controller manager.
+[INFO] [parameter_bridge-5]: process has finished cleanly [pid 462907]
+[INFO] [rf2o_laser_odometry_node-9]: process has finished cleanly [pid 462915]
+[INFO] [covariance_filter_node-10]: process has finished cleanly [pid 462917]
+[ERROR] [ign gazebo-2]: process has died [pid 462900, exit code -2, cmd 'ruby /usr/bin/ign gazebo -s --headless-rendering -r -v1 /X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_description/share/x3_description/worlds/world_tune2_bench_b.sdf --force-version 6'].
