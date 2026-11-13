@@ -1,0 +1,1004 @@
+[INFO] [1794556901.668498298] [trial_orchestrator]: code_state: 1a5a1a8+apf_node:072cb1be1f [goal_tolerance:=0.2 goal_timeout:=90.0 max_lin_vel:=0.5 max_angular_vel:=1.0 k_att:=13.112566896442875 att_cap:=14.615290056497663 k_rep:=0.2684327571989946 d_safe:=1.9856738143222445 k_v:=0.5804583181375126 k_w:=2.861861675762433]
+[INFO] [1794556901.668733758] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794556902.929127786] [trial_orchestrator]: Stopping the odometry stack
+[INFO] [1794556902.929300308] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794556902.929430355] [trial_orchestrator]: Starting the odometry stack
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-01-43-065618-controlslab-GWB119-346622
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [346623]
+[INFO] [covariance_filter_node-2]: process started with pid [346625]
+[INFO] [ekf_node-3]: process started with pid [346627]
+[rf2o_laser_odometry_node-1] [WARN] [1794556903.148270799] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794556903.333020294] [trial_orchestrator]: Starting navigation planner
+[covariance_filter_node-2] [INFO] [1794556903.346204452] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794556903.978202689] [agent0.apf_planner_server]: apf_planner_server started!
+[INFO] [1794556905.088363613] [trial_orchestrator]: Goal [1/25] | Planner=APF | goal=( 0.00, 0.50)
+[INFO] [1794556905.089944052] [agent0.apf_planner_server]: New goal received at: ( 0.000, 0.500)
+[WARN] [1794556995.098570778] [agent0.apf_planner_server]: Goal timed out after 90.0s
+[INFO] [1794556995.099459299] [trial_orchestrator]: Total distance traveled:  30.377
+[INFO] [1794556995.161490121] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794556996.423122244] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794556996.423201184] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794556996.423357957] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[rf2o_laser_odometry_node-1] [INFO] [1794556996.425380166] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[ERROR] [ekf_node-3]: process has died [pid 346627, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_n9_xjmyw --params-file /tmp/launch_params_ye_0cwmo -r odometry/filtered:=odom_ekf'].
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [covariance_filter_node-2]: process has died [pid 346625, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_zbxmalka'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 346623]
+[INFO] [1794556996.587214417] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794556996.851344014] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794556996.854857706] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-03-16-985273-controlslab-GWB119-346821
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [346824]
+[INFO] [covariance_filter_node-2]: process started with pid [346826]
+[INFO] [ekf_node-3]: process started with pid [346828]
+[rf2o_laser_odometry_node-1] [WARN] [1794556997.068105132] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794556997.167148833] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794556997.252284391] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794556998.359240639] [trial_orchestrator]: Goal [2/25] | Planner=APF | goal=( 0.00, 1.00)
+[INFO] [1794556998.362626155] [agent0.apf_planner_server]: New goal received at: ( 0.000, 1.000)
+[WARN] [1794557088.370414908] [agent0.apf_planner_server]: Goal timed out after 90.0s
+[INFO] [1794557088.371066521] [trial_orchestrator]: Total distance traveled:  31.668
+[INFO] [1794557088.435007284] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557089.701174697] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557089.701258914] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557089.701262079] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557089.707407781] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 346828, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_61yh58_6 --params-file /tmp/launch_params_gv97t59g -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 346826, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_x3dl1p_b'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 346824]
+[INFO] [1794557089.865096553] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557090.129111993] [trial_orchestrator]: Starting the odometry stack
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-04-50-264771-controlslab-GWB119-347019
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347020]
+[INFO] [covariance_filter_node-2]: process started with pid [347022]
+[INFO] [ekf_node-3]: process started with pid [347024]
+[rf2o_laser_odometry_node-1] [WARN] [1794557090.346918173] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557090.532976287] [trial_orchestrator]: Starting navigation planner
+[covariance_filter_node-2] [INFO] [1794557090.536997722] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557090.825725763] [agent0.apf_planner_server]: apf_planner_server started!
+[INFO] [1794557092.037319662] [trial_orchestrator]: Goal [3/25] | Planner=APF | goal=( 0.00, 2.00)
+[INFO] [1794557092.041030180] [agent0.apf_planner_server]: New goal received at: ( 0.000, 2.000)
+[INFO] [1794557097.101609152] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557097.102275754] [trial_orchestrator]: Total distance traveled:  2.630
+[INFO] [1794557097.106906144] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557098.372116087] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557098.372192405] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557098.372193990] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[rf2o_laser_odometry_node-1] [INFO] [1794557098.373625385] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[covariance_filter_node-2]     self.destroy_subscription(self._subscriptions[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[covariance_filter_node-2]     subscription.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[covariance_filter_node-2]     self.handle.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 347024, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_gv39trxc --params-file /tmp/launch_params_7a4h_yy0 -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347022, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_70nohb_w'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347020]
+[INFO] [1794557098.536272919] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557098.800510321] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557098.803994496] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-04-58-938744-controlslab-GWB119-347098
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347101]
+[INFO] [covariance_filter_node-2]: process started with pid [347103]
+[INFO] [ekf_node-3]: process started with pid [347105]
+[rf2o_laser_odometry_node-1] [WARN] [1794557099.020990541] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557099.131949087] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557099.217168636] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557100.308489803] [trial_orchestrator]: Goal [4/25] | Planner=APF | goal=( 0.00, 6.00)
+[INFO] [1794557100.310179519] [agent0.apf_planner_server]: New goal received at: ( 0.000, 6.000)
+[INFO] [1794557112.784908253] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557112.785718072] [trial_orchestrator]: Total distance traveled:  6.634
+[INFO] [1794557112.796631842] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557114.056125388] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557114.056202134] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557114.056203281] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[rf2o_laser_odometry_node-1] [INFO] [1794557114.057683523] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 347105, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_u4m0l5bb --params-file /tmp/launch_params_k_vpcr0b -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347103, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_m6vqmx_w'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347101]
+[INFO] [1794557114.219983221] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557114.483953653] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557114.487223852] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-05-14-617466-controlslab-GWB119-347184
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347187]
+[INFO] [covariance_filter_node-2]: process started with pid [347189]
+[INFO] [ekf_node-3]: process started with pid [347191]
+[rf2o_laser_odometry_node-1] [WARN] [1794557114.697214796] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557114.783110171] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557114.895524166] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557115.991030170] [trial_orchestrator]: Goal [5/25] | Planner=APF | goal=( 0.50, 1.00)
+[INFO] [1794557115.992413143] [agent0.apf_planner_server]: New goal received at: ( 0.500, 1.000)
+[WARN] [1794557206.000153520] [agent0.apf_planner_server]: Goal timed out after 90.0s
+[INFO] [1794557206.000976397] [trial_orchestrator]: Total distance traveled:  29.747
+[INFO] [1794557206.064356721] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557207.326180095] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557207.326260818] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557207.326262190] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[rf2o_laser_odometry_node-1] [INFO] [1794557207.327708496] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[covariance_filter_node-2]     self.destroy_subscription(self._subscriptions[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[covariance_filter_node-2]     subscription.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[covariance_filter_node-2]     self.handle.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 347191, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_dgavkk2p --params-file /tmp/launch_params_lp0mdrly -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347189, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_peu9kj_a'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347187]
+[INFO] [1794557207.490083475] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557207.754041175] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557207.757157646] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-06-47-899262-controlslab-GWB119-347382
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347385]
+[INFO] [covariance_filter_node-2]: process started with pid [347387]
+[INFO] [ekf_node-3]: process started with pid [347389]
+[rf2o_laser_odometry_node-1] [WARN] [1794557207.979194641] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557208.093612788] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557208.192384733] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557209.261514507] [trial_orchestrator]: Goal [6/25] | Planner=APF | goal=( 0.50, 4.00)
+[INFO] [1794557209.266800657] [agent0.apf_planner_server]: New goal received at: ( 0.500, 4.000)
+[INFO] [1794557217.731702780] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557217.732318175] [trial_orchestrator]: Total distance traveled:  4.505
+[INFO] [1794557217.738503752] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557219.000134032] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557219.000214301] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557219.000215203] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[rf2o_laser_odometry_node-1] [INFO] [1794557219.001653591] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[covariance_filter_node-2]     self.destroy_subscription(self._subscriptions[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[covariance_filter_node-2]     subscription.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[covariance_filter_node-2]     self.handle.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 347389, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_5ll1yoyf --params-file /tmp/launch_params_6a220gl9 -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347387, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_u5p085lr'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347385]
+[INFO] [1794557219.164024305] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557219.427952312] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557219.431209362] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-06-59-563367-controlslab-GWB119-347463
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347467]
+[INFO] [covariance_filter_node-2]: process started with pid [347469]
+[INFO] [ekf_node-3]: process started with pid [347471]
+[rf2o_laser_odometry_node-1] [WARN] [1794557219.644700677] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557219.776724779] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557219.833693022] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557220.935312438] [trial_orchestrator]: Goal [7/25] | Planner=APF | goal=( 0.50, 6.00)
+[INFO] [1794557220.936599561] [agent0.apf_planner_server]: New goal received at: ( 0.500, 6.000)
+[INFO] [1794557233.206849382] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557233.207505237] [trial_orchestrator]: Total distance traveled:  6.567
+[INFO] [1794557233.215536899] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557234.478744957] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557234.478821684] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557234.478822629] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[rf2o_laser_odometry_node-1] [INFO] [1794557234.480219817] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[covariance_filter_node-2]     self.destroy_subscription(self._subscriptions[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[covariance_filter_node-2]     subscription.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[covariance_filter_node-2]     self.handle.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 347471, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_0m7uh2nr --params-file /tmp/launch_params_fg95w3c_ -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347469, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_b7y4qxf1'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347467]
+[INFO] [1794557234.642645625] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557234.906769841] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557234.910384588] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-07-15-053972-controlslab-GWB119-347549
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347552]
+[INFO] [covariance_filter_node-2]: process started with pid [347554]
+[INFO] [ekf_node-3]: process started with pid [347556]
+[rf2o_laser_odometry_node-1] [WARN] [1794557235.139338590] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557235.226298951] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557235.361672183] [agent0.covariance_filter]: Covariance filter node is running
+[rf2o_laser_odometry_node-1] [ERROR] [1794557235.794658652] [agent0.rf2o_laser_odometry]: "agent0_base_footprint" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1794557236.414248098] [trial_orchestrator]: Goal [8/25] | Planner=APF | goal=( 1.00, 2.00)
+[INFO] [1794557236.415851116] [agent0.apf_planner_server]: New goal received at: ( 1.000, 2.000)
+[INFO] [1794557240.794754611] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557240.795362793] [trial_orchestrator]: Total distance traveled:  2.323
+[INFO] [1794557240.798825892] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557242.062341857] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557242.062441265] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557242.062442101] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[rf2o_laser_odometry_node-1] [INFO] [1794557242.064643355] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 347556, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_fda3bul5 --params-file /tmp/launch_params_h_q51k65 -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347554, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_zkn85etv'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347552]
+[INFO] [1794557242.226439812] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557242.490654175] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557242.493959972] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-07-22-630401-controlslab-GWB119-347619
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347623]
+[INFO] [covariance_filter_node-2]: process started with pid [347625]
+[INFO] [ekf_node-3]: process started with pid [347627]
+[rf2o_laser_odometry_node-1] [WARN] [1794557242.719984237] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557242.813638166] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557242.948813432] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557243.997258026] [trial_orchestrator]: Goal [9/25] | Planner=APF | goal=( 1.00, 6.00)
+[INFO] [1794557243.998680626] [agent0.apf_planner_server]: New goal received at: ( 1.000, 6.000)
+[rf2o_laser_odometry_node-1] [ERROR] [1794557245.125760943] [agent0.rf2o_laser_odometry]: "agent0_base_footprint" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1794557258.638830570] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557258.639667233] [trial_orchestrator]: Total distance traveled:  7.252
+[INFO] [1794557258.650535158] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557259.920117460] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557259.920196719] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557259.920440211] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557259.922426230] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 347627, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_bs8y7hfn --params-file /tmp/launch_params_bwx1egs0 -r odometry/filtered:=odom_ekf'].
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [covariance_filter_node-2]: process has died [pid 347625, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_llc7l9mp'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347623]
+[INFO] [1794557261.085306242] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557261.349277119] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557261.352099260] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-07-41-484906-controlslab-GWB119-347709
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347713]
+[INFO] [covariance_filter_node-2]: process started with pid [347715]
+[INFO] [ekf_node-3]: process started with pid [347717]
+[rf2o_laser_odometry_node-1] [WARN] [1794557261.571136235] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557261.654732331] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557261.784082166] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557262.855257426] [trial_orchestrator]: Goal [10/25] | Planner=APF | goal=( 1.50, 1.00)
+[INFO] [1794557262.856565462] [agent0.apf_planner_server]: New goal received at: ( 1.500, 1.000)
+[INFO] [1794557266.011254583] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557266.012060094] [trial_orchestrator]: Total distance traveled:  1.657
+[INFO] [1794557266.015650261] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557267.280177466] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557267.280262307] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557267.280264701] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557267.285233392] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 347717, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_eg_c2bqj --params-file /tmp/launch_params_ns0k4mqw -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347715, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_soossz0v'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347713]
+[INFO] [1794557267.444278875] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557267.708496588] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557267.712127859] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-07-47-846605-controlslab-GWB119-347786
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347789]
+[INFO] [covariance_filter_node-2]: process started with pid [347791]
+[INFO] [ekf_node-3]: process started with pid [347793]
+[rf2o_laser_odometry_node-1] [WARN] [1794557267.928100369] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557268.009993169] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557268.129957653] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557269.216483604] [trial_orchestrator]: Goal [11/25] | Planner=APF | goal=( 1.50, 2.00)
+[INFO] [1794557269.217826588] [agent0.apf_planner_server]: New goal received at: ( 1.500, 2.000)
+[INFO] [1794557273.877633498] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557273.878454383] [trial_orchestrator]: Total distance traveled:  2.472
+[INFO] [1794557273.884312580] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557275.151305833] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557275.151400265] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557275.151401278] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557275.153571150] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[covariance_filter_node-2]     self.__node.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 347793, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_hi7c9ef0 --params-file /tmp/launch_params__6k9wqbs -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347791, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_a3ufayd7'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347789]
+[INFO] [1794557275.315434420] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557275.579592765] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557275.583110339] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-07-55-721414-controlslab-GWB119-347857
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347860]
+[INFO] [covariance_filter_node-2]: process started with pid [347862]
+[INFO] [ekf_node-3]: process started with pid [347864]
+[rf2o_laser_odometry_node-1] [WARN] [1794557275.838481356] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557275.898776373] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557276.053245892] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557277.087499777] [trial_orchestrator]: Goal [12/25] | Planner=APF | goal=( 1.50, 3.50)
+[INFO] [1794557277.089184545] [agent0.apf_planner_server]: New goal received at: ( 1.500, 3.500)
+[INFO] [1794557284.379029426] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557284.379666577] [trial_orchestrator]: Total distance traveled:  3.885
+[INFO] [1794557284.385081562] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557285.645125386] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557285.645202063] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557285.645202876] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[rf2o_laser_odometry_node-1] [INFO] [1794557285.647406348] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 347864, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_1d2b8447 --params-file /tmp/launch_params_z_dc2k8q -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 347862, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_gfh938c7'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347860]
+[INFO] [1794557285.809036209] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557286.072978966] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557286.076226109] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-08-06-240244-controlslab-GWB119-347937
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [347940]
+[INFO] [covariance_filter_node-2]: process started with pid [347942]
+[INFO] [ekf_node-3]: process started with pid [347944]
+[rf2o_laser_odometry_node-1] [WARN] [1794557286.327067358] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557286.448145322] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557286.529003803] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557287.611054810] [trial_orchestrator]: Goal [13/25] | Planner=APF | goal=( 2.50, 0.50)
+[INFO] [1794557287.612581194] [agent0.apf_planner_server]: New goal received at: ( 2.500, 0.500)
+[INFO] [1794557292.031923359] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557292.032785194] [trial_orchestrator]: Total distance traveled:  2.347
+[INFO] [1794557292.036770147] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557293.298170844] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557293.298254429] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557293.298254377] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557293.300449706] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 347944, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_j31mairq --params-file /tmp/launch_params_cj3ysb7f -r odometry/filtered:=odom_ekf'].
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [covariance_filter_node-2]: process has died [pid 347942, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_ykp0yrqx'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 347940]
+[INFO] [1794557294.463701770] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557294.727859674] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557294.731232262] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-08-14-864746-controlslab-GWB119-348016
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348019]
+[INFO] [covariance_filter_node-2]: process started with pid [348021]
+[INFO] [ekf_node-3]: process started with pid [348023]
+[rf2o_laser_odometry_node-1] [WARN] [1794557294.954721200] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557295.060608848] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557295.137283416] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557296.235246335] [trial_orchestrator]: Goal [14/25] | Planner=APF | goal=( 2.50, 2.50)
+[INFO] [1794557296.236359683] [agent0.apf_planner_server]: New goal received at: ( 2.500, 2.500)
+[INFO] [1794557309.048644056] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557309.049436396] [trial_orchestrator]: Total distance traveled:  5.147
+[INFO] [1794557309.058966950] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557310.320120389] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557310.320198363] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557310.320243017] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[rf2o_laser_odometry_node-1] [INFO] [1794557310.322501083] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 348023, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_w5uyt815 --params-file /tmp/launch_params_ix45vhfl -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 348021, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_8cn5aad7'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348019]
+[INFO] [1794557310.484002214] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557310.747940222] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557310.751093167] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-08-30-887362-controlslab-GWB119-348102
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348105]
+[INFO] [covariance_filter_node-2]: process started with pid [348107]
+[INFO] [ekf_node-3]: process started with pid [348109]
+[rf2o_laser_odometry_node-1] [WARN] [1794557310.972773688] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557311.085139435] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557311.165954507] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557312.254941166] [trial_orchestrator]: Goal [15/25] | Planner=APF | goal=( 3.00, 6.00)
+[INFO] [1794557312.256556425] [agent0.apf_planner_server]: New goal received at: ( 3.000, 6.000)
+[INFO] [1794557325.088972486] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557325.089541081] [trial_orchestrator]: Total distance traveled:  6.869
+[INFO] [1794557325.098628768] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557326.360129329] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557326.360207574] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557326.360209484] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557326.361670481] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 348109, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_a0tnqle5 --params-file /tmp/launch_params_m65bjr8e -r odometry/filtered:=odom_ekf'].
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[covariance_filter_node-2]     self.destroy_subscription(self._subscriptions[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[covariance_filter_node-2]     subscription.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[covariance_filter_node-2]     self.handle.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [covariance_filter_node-2]: process has died [pid 348107, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_dgzxncj3'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348105]
+[INFO] [1794557327.525427946] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557327.789384166] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557327.792705781] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-08-47-929252-controlslab-GWB119-348189
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348192]
+[INFO] [covariance_filter_node-2]: process started with pid [348194]
+[INFO] [ekf_node-3]: process started with pid [348196]
+[rf2o_laser_odometry_node-1] [WARN] [1794557328.015244282] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557328.105226499] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557328.204457021] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557329.296239740] [trial_orchestrator]: Goal [16/25] | Planner=APF | goal=( 3.50, 0.50)
+[INFO] [1794557329.297812020] [agent0.apf_planner_server]: New goal received at: ( 3.500, 0.500)
+[rf2o_laser_odometry_node-1] [ERROR] [1794557329.371102913] [agent0.rf2o_laser_odometry]: "agent0_base_footprint" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1794557335.546267945] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557335.547013257] [trial_orchestrator]: Total distance traveled:  3.333
+[INFO] [1794557335.551910123] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557336.820146184] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557336.820231781] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557336.820232423] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[rf2o_laser_odometry_node-1] [INFO] [1794557336.821739390] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 348196, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_nzro1i2d --params-file /tmp/launch_params_ky_4zn7o -r odometry/filtered:=odom_ekf'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348192]
+[ERROR] [covariance_filter_node-2]: process has died [pid 348194, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_q947lof1'].
+[INFO] [1794557338.886998395] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557339.151186913] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557339.154701174] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-08-59-295879-controlslab-GWB119-348270
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348273]
+[INFO] [covariance_filter_node-2]: process started with pid [348275]
+[INFO] [ekf_node-3]: process started with pid [348277]
+[rf2o_laser_odometry_node-1] [WARN] [1794557339.381093319] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557339.461351359] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557339.578908616] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557340.658252410] [trial_orchestrator]: Goal [17/25] | Planner=APF | goal=( 3.50, 1.50)
+[INFO] [1794557340.659391124] [agent0.apf_planner_server]: New goal received at: ( 3.500, 1.500)
+[INFO] [1794557348.009541971] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557348.010465545] [trial_orchestrator]: Total distance traveled:  3.923
+[INFO] [1794557348.018048057] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557349.280123239] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[rf2o_laser_odometry_node-1] [INFO] [1794557349.280200543] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557349.280201659] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[rf2o_laser_odometry_node-1] [INFO] [1794557349.282148073] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 348277, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params__xyjp48s --params-file /tmp/launch_params_uks8ik37 -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 348275, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_1eyf5hko'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348273]
+[INFO] [1794557349.444201901] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557349.708354147] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557349.711926874] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-09-09-848096-controlslab-GWB119-348344
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348347]
+[INFO] [covariance_filter_node-2]: process started with pid [348349]
+[INFO] [ekf_node-3]: process started with pid [348351]
+[rf2o_laser_odometry_node-1] [WARN] [1794557350.261660131] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557350.295621747] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557350.315283788] [agent0.covariance_filter]: Covariance filter node is running
+[rf2o_laser_odometry_node-1] [ERROR] [1794557350.833722548] [agent0.rf2o_laser_odometry]: "agent0_base_footprint" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1794557351.466516326] [trial_orchestrator]: Goal [18/25] | Planner=APF | goal=( 4.00, 4.00)
+[INFO] [1794557351.468421486] [agent0.apf_planner_server]: New goal received at: ( 4.000, 4.000)
+[INFO] [1794557367.197445564] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557367.198236649] [trial_orchestrator]: Total distance traveled:  7.148
+[INFO] [1794557367.211880481] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557368.480166883] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557368.480248698] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557368.480249794] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[rf2o_laser_odometry_node-1] [INFO] [1794557368.482444906] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[ERROR] [ekf_node-3]: process has died [pid 348351, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_2hzjle3v --params-file /tmp/launch_params_rgun5ex3 -r odometry/filtered:=odom_ekf'].
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [covariance_filter_node-2]: process has died [pid 348349, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_eeqd7gaa'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348347]
+[INFO] [1794557368.644014612] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557368.907989857] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557368.911296288] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-09-29-043124-controlslab-GWB119-348440
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348443]
+[INFO] [covariance_filter_node-2]: process started with pid [348445]
+[INFO] [ekf_node-3]: process started with pid [348447]
+[rf2o_laser_odometry_node-1] [WARN] [1794557369.141379696] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557369.246571537] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557369.335155612] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557370.415296137] [trial_orchestrator]: Goal [19/25] | Planner=APF | goal=( 5.00, 2.00)
+[INFO] [1794557371.417787384] [agent0.apf_planner_server]: New goal received at: ( 5.000, 2.000)
+[WARN] [1794557461.418867873] [agent0.apf_planner_server]: Goal timed out after 90.0s
+[INFO] [1794557461.419685107] [trial_orchestrator]: Total distance traveled:  26.128
+[INFO] [1794557461.498612507] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557462.762310372] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557462.762408353] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557462.762409502] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[rf2o_laser_odometry_node-1] [INFO] [1794557462.763928838] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 348447, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_d_n2t0qv --params-file /tmp/launch_params_eiphm66z -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 348445, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_9xza1egw'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348443]
+[INFO] [1794557462.926358575] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557463.190584741] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557463.194011775] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-11-03-332800-controlslab-GWB119-348639
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348642]
+[INFO] [covariance_filter_node-2]: process started with pid [348644]
+[INFO] [ekf_node-3]: process started with pid [348646]
+[rf2o_laser_odometry_node-1] [WARN] [1794557463.419288357] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557463.516651205] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557463.621789543] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557464.698498539] [trial_orchestrator]: Goal [20/25] | Planner=APF | goal=( 5.50, 0.50)
+[INFO] [1794557464.702568006] [agent0.apf_planner_server]: New goal received at: ( 5.500, 0.500)
+[INFO] [1794557474.784939416] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557474.785600244] [trial_orchestrator]: Total distance traveled:  5.389
+[INFO] [1794557474.793037821] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557476.058126619] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557476.058206447] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557476.058207417] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[rf2o_laser_odometry_node-1] [INFO] [1794557476.059690366] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 348646, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_v3qb_jj_ --params-file /tmp/launch_params_w5sl7pex -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 348644, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_49td2r5j'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348642]
+[INFO] [1794557476.221990256] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557476.485944092] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557476.489248371] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-11-16-622231-controlslab-GWB119-348722
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348725]
+[INFO] [covariance_filter_node-2]: process started with pid [348727]
+[INFO] [ekf_node-3]: process started with pid [348729]
+[rf2o_laser_odometry_node-1] [WARN] [1794557476.702333239] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557476.799241132] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557476.911441536] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557477.993244702] [trial_orchestrator]: Goal [21/25] | Planner=APF | goal=( 5.50, 2.00)
+[INFO] [1794557477.994513783] [agent0.apf_planner_server]: New goal received at: ( 5.500, 2.000)
+[INFO] [1794557490.848737603] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557490.850014764] [trial_orchestrator]: Total distance traveled:  6.471
+[INFO] [1794557490.859607043] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557492.125163938] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557492.125243035] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557492.125244440] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[rf2o_laser_odometry_node-1] [INFO] [1794557492.126812253] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 348729, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_ieiu9sh_ --params-file /tmp/launch_params_eta5kifp -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 348727, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_9j2hwkod'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348725]
+[INFO] [1794557492.289297464] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557492.553474822] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557492.557152940] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-11-32-698549-controlslab-GWB119-348808
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348812]
+[INFO] [covariance_filter_node-2]: process started with pid [348814]
+[INFO] [ekf_node-3]: process started with pid [348816]
+[rf2o_laser_odometry_node-1] [WARN] [1794557492.778669951] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557492.872670031] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557492.994538137] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557494.061558026] [trial_orchestrator]: Goal [22/25] | Planner=APF | goal=( 5.50, 3.50)
+[INFO] [1794557494.063682448] [agent0.apf_planner_server]: New goal received at: ( 5.500, 3.500)
+[INFO] [1794557508.285691773] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557508.286386784] [trial_orchestrator]: Total distance traveled:  7.111
+[INFO] [1794557508.296515316] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557509.561123900] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557509.561207387] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557509.561208187] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557509.567448194] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 348816, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_y7mnihel --params-file /tmp/launch_params_fd78w55x -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 348814, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_hm3l4wur'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348812]
+[INFO] [1794557509.725032681] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557509.988954734] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557509.992260085] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-11-50-129049-controlslab-GWB119-348896
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [348899]
+[INFO] [covariance_filter_node-2]: process started with pid [348901]
+[INFO] [ekf_node-3]: process started with pid [348903]
+[rf2o_laser_odometry_node-1] [WARN] [1794557510.210917791] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557510.290461701] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557510.397787585] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557511.496240303] [trial_orchestrator]: Goal [23/25] | Planner=APF | goal=( 5.50, 5.50)
+[INFO] [1794557511.497814666] [agent0.apf_planner_server]: New goal received at: ( 5.500, 5.500)
+[INFO] [1794557536.457638705] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557536.458424541] [trial_orchestrator]: Total distance traveled:  10.429
+[INFO] [1794557536.475984122] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557537.754123830] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557537.754206564] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557537.754207478] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557537.756432366] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 348903, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_ryc7te0h --params-file /tmp/launch_params_9uxqy_ax -r odometry/filtered:=odom_ekf'].
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [covariance_filter_node-2]: process has died [pid 348901, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_k5wc2lmj'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 348899]
+[INFO] [1794557538.919291554] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557539.183304692] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557539.186599526] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-12-19-331958-controlslab-GWB119-349002
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [349005]
+[INFO] [covariance_filter_node-2]: process started with pid [349007]
+[INFO] [ekf_node-3]: process started with pid [349009]
+[rf2o_laser_odometry_node-1] [WARN] [1794557539.417072884] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557539.556479222] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557539.635363009] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557540.690253503] [trial_orchestrator]: Goal [24/25] | Planner=APF | goal=( 6.00, 0.50)
+[INFO] [1794557540.691961369] [agent0.apf_planner_server]: New goal received at: ( 6.000, 0.500)
+[INFO] [1794557551.619420347] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557551.620107875] [trial_orchestrator]: Total distance traveled:  5.851
+[INFO] [1794557551.628009113] [trial_orchestrator]: Teleporting agent to start pose
+data: true
+
+[INFO] [1794557552.890116210] [trial_orchestrator]: Stopping the odometry stack
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[ekf_node-3] [INFO] [1794557552.890193404] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557552.890219511] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557552.895926557] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ekf_node-3]: process has died [pid 349009, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_4mdpuqij --params-file /tmp/launch_params_g8hu8bdu -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 349007, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_lmyhfdic'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 349005]
+[INFO] [1794557553.054117645] [trial_orchestrator]: Stopping navigation planner
+[INFO] [1794557553.318063632] [trial_orchestrator]: Starting the odometry stack
+[INFO] [1794557553.321332671] [trial_orchestrator]: Starting navigation planner
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-13-04-12-33-454908-controlslab-GWB119-349086
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rf2o_laser_odometry_node-1]: process started with pid [349089]
+[INFO] [covariance_filter_node-2]: process started with pid [349091]
+[INFO] [ekf_node-3]: process started with pid [349093]
+[rf2o_laser_odometry_node-1] [WARN] [1794557553.536211113] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ekf_node-3] Both odom0_differential and odom0_relative were set to true. Using differential mode.
+[INFO] [1794557553.621224269] [agent0.apf_planner_server]: apf_planner_server started!
+[covariance_filter_node-2] [INFO] [1794557553.735268125] [agent0.covariance_filter]: Covariance filter node is running
+[INFO] [1794557554.825249102] [trial_orchestrator]: Goal [25/25] | Planner=APF | goal=( 6.00, 4.00)
+[INFO] [1794557554.826800296] [agent0.apf_planner_server]: New goal received at: ( 6.000, 4.000)
+[INFO] [1794557570.753478377] [agent0.apf_planner_server]: Goal reached.
+[INFO] [1794557570.754418464] [trial_orchestrator]: Total distance traveled:  7.909
+[INFO] [1794557570.765416986] [trial_orchestrator]: Batch complete. Results written to trial_results_p6r2/t019/g2g/world_tune2_g2g_APF_20261113_040141.csv
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ekf_node-3]: sending signal 'SIGINT' to process[ekf_node-3]
+[INFO] [covariance_filter_node-2]: sending signal 'SIGINT' to process[covariance_filter_node-2]
+[INFO] [rf2o_laser_odometry_node-1]: sending signal 'SIGINT' to process[rf2o_laser_odometry_node-1]
+[rf2o_laser_odometry_node-1] [INFO] [1794557571.029234020] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-3] [INFO] [1794557571.029232242] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rf2o_laser_odometry_node-1] [INFO] [1794557571.030639870] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[covariance_filter_node-2] Traceback (most recent call last):
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node", line 33, in <module>
+[covariance_filter_node-2]     sys.exit(load_entry_point('x3-covariance-filter', 'console_scripts', 'covariance_filter_node')())
+[covariance_filter_node-2]   File "/X3_ROS2_ws/.claude/worktrees/p6-round2/build/x3_covariance_filter/x3_covariance_filter/covariance_filter.py", line 143, in main
+[covariance_filter_node-2]     node.destroy_node()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[covariance_filter_node-2]     self.destroy_service(self._services[0])
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[covariance_filter_node-2]     service.destroy()
+[covariance_filter_node-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[covariance_filter_node-2]     self.__service.destroy_when_not_in_use()
+[covariance_filter_node-2] KeyboardInterrupt
+[ERROR] [ekf_node-3]: process has died [pid 349093, exit code -2, cmd '/opt/ros/humble/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node -r __ns:=/agent0 --params-file /tmp/launch_params_gekmv5w1 --params-file /tmp/launch_params_cgg45fzk -r odometry/filtered:=odom_ekf'].
+[ERROR] [covariance_filter_node-2]: process has died [pid 349091, exit code -2, cmd '/X3_ROS2_ws/.claude/worktrees/p6-round2/install/x3_covariance_filter/lib/x3_covariance_filter/covariance_filter_node --ros-args -r __node:=covariance_filter -r __ns:=/agent0 --params-file /tmp/launch_params_1c4q7aqk'].
+[INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 349089]
