@@ -165,8 +165,12 @@ def evaluate(cands, goal, points, cfg):
       closer than the robot is now (so a robot already inside the margin
       may move away from the wall, but not towards it); clearance_cap if
       the first clearance_cap metres are free.
-    - Admissible (Fox et al. 1997): the robot can brake to rest within
-      that distance, |v| <= sqrt(2 * lin_dec * dist).
+    - Admissible (Fox et al. 1997, plus one control period): holding v for
+      dt and then braking at lin_dec stops within that distance,
+      |v| * dt + v^2 / (2 * lin_dec) <= dist. The pose after one control
+      period must also stay outside the collision radius (or not get
+      closer, if already inside), since a slow tight arc can creep closer
+      between the path samples.
     - heading: 1 - |angle from the heading to the goal| / pi, at the pose
       reached after holding the command for the horizon.
     - clearance: dist / clearance_cap.
@@ -196,7 +200,10 @@ def evaluate(cands, goal, points, cfg):
     dist = np.where(hit.any(1), (first + frac) * cfg.path_step,
                     cfg.clearance_cap)
     v = cands[:, 0]
-    admissible = np.abs(v) <= np.sqrt(2.0 * cfg.lin_dec * dist)
+    admissible = np.abs(v) * cfg.dt + v ** 2 / (2.0 * cfg.lin_dec) <= dist
+    step = rollout(cands, DWAConfig(horizon=cfg.dt, sim_dt=cfg.dt))
+    d_step = _distances(step[:, :1, :2], points)[:, 0]
+    admissible &= (np.abs(v) < 1e-9) | (d_step > min(r_coll, d_now - 1e-6))
 
     end = rollout(cands, cfg)[:, -1, :]
     goal_dir = np.arctan2(goal[1] - end[:, 1], goal[0] - end[:, 0])
@@ -222,6 +229,13 @@ def dwa_step(v, w, goal, points, cfg):
 
     If no candidate is admissible, brake as hard as the window allows and
     keep the current turn rate inside the window.
+
+    Stuck escape (as in the PythonRobotics DWA, Sakai et al. 2018,
+    arXiv:1808.10703): at the collision radius with an obstacle in the
+    front half, every forward arc closes in and is not admissible, and
+    turning in place costs heading, so the robot would stay at rest for
+    good. If it is at rest and the best command keeps it at rest, turn in
+    place at the window's limit, away from the nearest obstacle.
     """
     window = dynamic_window(v, w, cfg)
     cands = sample_window(window, cfg)
@@ -232,5 +246,9 @@ def dwa_step(v, w, goal, points, cfg):
         return DWAResult(v_lo, float(np.clip(w, w_lo, w_hi)),
                          len(cands), 0)
     best = int(np.argmax(score))
-    return DWAResult(float(cands[best, 0]), float(cands[best, 1]),
-                     len(cands), n_adm)
+    v_best, w_best = float(cands[best, 0]), float(cands[best, 1])
+    if abs(v) < 1e-3 and abs(v_best) < 1e-3 and len(points):
+        _, _, w_lo, w_hi = window
+        nearest = points[np.argmin(np.hypot(points[:, 0], points[:, 1]))]
+        w_best = w_lo if nearest[1] > 0 else w_hi   # obstacle left: turn right
+    return DWAResult(v_best, w_best, len(cands), n_adm)

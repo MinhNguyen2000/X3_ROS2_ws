@@ -103,10 +103,11 @@ def test_obstacle_ahead_forces_a_turn():
 
 
 def test_admissibility_rejects_arcs_that_cannot_stop():
-    # wall 0.33 m ahead, 0.03 m beyond the collision radius 0.30 m:
-    # braking from v needs v^2 / (2 * 2.5) <= 0.03, so v <= 0.387
+    # wall 0.33 m ahead, 0.03 m beyond robot_radius + safety_margin
+    # (0.30 m): one period at v then braking needs 0.1 v + v^2 / 5 <= 0.03,
+    # so v <= 0.17
     pts = wall(0.33, -1.0, 1.0)
-    cands = np.array([[0.5, 0.0], [0.4, 0.0], [0.35, 0.0], [0.0, 0.0]])
+    cands = np.array([[0.5, 0.0], [0.25, 0.0], [0.15, 0.0], [0.0, 0.0]])
     _, admissible = evaluate(cands, np.array([3.0, 0.0]), pts, CFG)
     assert admissible.tolist() == [False, False, True, True]
 
@@ -120,9 +121,9 @@ def test_no_admissible_command_brakes():
     assert res.w == pytest.approx(0.0)
 
 
-def test_inside_margin_may_move_away_not_closer():
-    # wall 0.27 m to the right, inside robot_radius + margin (0.30 m)
-    pts = np.column_stack([np.linspace(-1, 1, 81), np.full(81, -0.27)])
+def test_inside_radius_may_move_away_not_closer():
+    # wall 0.24 m to the right, inside robot_radius + safety_margin
+    pts = np.column_stack([np.linspace(-1, 1, 81), np.full(81, -0.24)])
     cands = np.array([[0.05, 0.5], [0.05, -0.5]])   # veer left, veer right
     _, admissible = evaluate(cands, np.array([3.0, 0.0]), pts, CFG)
     assert admissible[0]
@@ -136,3 +137,47 @@ def test_scores_are_finite_only_for_admissible():
     score, admissible = evaluate(cands, np.array([3.0, 0.0]), pts, CFG)
     assert np.isfinite(score[admissible]).all()
     assert np.isneginf(score[~admissible]).all()
+
+
+def cylinder(cx, cy, r, n=80):
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    return np.column_stack([cx + r * np.cos(a), cy + r * np.sin(a)])
+
+
+def test_does_not_freeze_beside_an_obstacle():
+    # Gazebo smoke test, world_1 path1: a cylinder 50 degrees to the left,
+    # its surface 0.30 m away, at robot_radius + safety_margin, and the
+    # goal 1.5 m straight ahead. Every forward arc closes in, so only the
+    # stuck escape gets the robot moving. Simulated for 10 s with perfect
+    # tracking, it must reach the goal without entering robot_radius.
+    b = np.deg2rad(50.0)
+    obs = cylinder(0.65 * np.cos(b), 0.65 * np.sin(b), 0.35)    # world
+    goal = np.array([1.5, 0.0])
+    x = y = th = v = w = 0.0
+    for _ in range(100):
+        c, s_ = np.cos(th), np.sin(th)
+        rel = obs - [x, y]
+        pts = np.column_stack([c * rel[:, 0] + s_ * rel[:, 1],
+                               -s_ * rel[:, 0] + c * rel[:, 1]])
+        assert np.hypot(pts[:, 0], pts[:, 1]).min() >= CFG.robot_radius - 1e-3
+        g = goal - [x, y]
+        if np.hypot(*g) <= 0.3:
+            break
+        res = dwa_step(v, w, (c * g[0] + s_ * g[1], -s_ * g[0] + c * g[1]),
+                       pts, CFG)
+        v, w = res.v, res.w
+        x += v * np.cos(th) * CFG.dt
+        y += v * np.sin(th) * CFG.dt
+        th += w * CFG.dt
+    assert np.hypot(*(goal - [x, y])) <= 0.3
+
+
+def test_slow_tight_arc_cannot_creep_closer():
+    # inside the margin with an obstacle ahead-left: a crawl that brings
+    # the pose after one period less than 1 mm closer is not admissible
+    pts = cylinder(0.1, 0.4, 0.16)
+    d_now = np.hypot(pts[:, 0], pts[:, 1]).min()
+    assert d_now < CFG.robot_radius + CFG.safety_margin
+    cands = np.array([[0.016, 0.3], [0.0, 0.3]])
+    _, admissible = evaluate(cands, np.array([0.0, 3.0]), pts, CFG)
+    assert admissible.tolist() == [False, True]
