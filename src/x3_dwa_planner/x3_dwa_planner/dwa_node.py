@@ -42,23 +42,24 @@ class DWAPlannerNode(Node):
         self.declare_parameter('max_angular_vel', 1.0)
         self.declare_parameter('goal_timeout', 60.0)
 
-        # ===== DWA parameters (defaults: dwa_core.DWAConfig) =====
-        d = DWAConfig()
+        # ===== DWA parameters =====
+        # Literal defaults, equal to dwa_core.DWAConfig (test_node_defaults):
+        # scripts/batch_multigoal.py reads them from this file for code_state.
         self.declare_parameter('control_rate', 10.0)        # Hz
-        self.declare_parameter('horizon', d.horizon)
-        self.declare_parameter('sim_dt', d.sim_dt)
-        self.declare_parameter('v_samples', d.v_samples)
-        self.declare_parameter('w_samples', d.w_samples)
-        self.declare_parameter('lin_acc', d.lin_acc)
-        self.declare_parameter('lin_dec', d.lin_dec)
-        self.declare_parameter('ang_acc', d.ang_acc)
-        self.declare_parameter('robot_radius', d.robot_radius)
-        self.declare_parameter('safety_margin', d.safety_margin)
-        self.declare_parameter('clearance_cap', d.clearance_cap)
-        self.declare_parameter('path_step', d.path_step)
-        self.declare_parameter('alpha', d.alpha)            # heading
-        self.declare_parameter('beta', d.beta)              # clearance
-        self.declare_parameter('gamma', d.gamma)            # velocity
+        self.declare_parameter('horizon', 2.0)
+        self.declare_parameter('sim_dt', 0.1)
+        self.declare_parameter('v_samples', 11)
+        self.declare_parameter('w_samples', 21)
+        self.declare_parameter('lin_acc', 0.65)
+        self.declare_parameter('lin_dec', 2.5)
+        self.declare_parameter('ang_acc', 2.0)
+        self.declare_parameter('robot_radius', 0.25)
+        self.declare_parameter('safety_margin', 0.05)
+        self.declare_parameter('clearance_cap', 1.5)
+        self.declare_parameter('path_step', 0.05)
+        self.declare_parameter('alpha', 1.0)               # heading
+        self.declare_parameter('beta', 1.0)                # clearance
+        self.declare_parameter('gamma', 0.5)               # velocity
         self.declare_parameter('lidar_x_offset', 0.0405)    # x3_sensors.xacro
 
         p = self.get_parameter
