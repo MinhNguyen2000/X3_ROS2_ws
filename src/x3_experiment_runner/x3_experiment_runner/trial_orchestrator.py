@@ -2,7 +2,7 @@
 """
 trial_orchestrator.py
  
-Point-to-point navigation trial runner for comparing planners (TD3 / APF) across a shared, fixed set
+Point-to-point navigation trial runner for comparing planners (TD3 / APF / DWA) across a shared, fixed set
 of goal poses in a single persistent headless Gazebo world.
 
 Persistence model
@@ -11,7 +11,7 @@ Persistence model
     - odom_offset_node run ONCE at test batch start (fixed agent start pose, only varied goal pose)
       TODO - consider change up the start poses, means odom_offset_node need to be restarted 
              to accept new x_offset and y_offset
-    - policy_node / apf_node are killed and restarted for every trial to reset stale states
+    - policy_node / the classical planner node are killed and restarted for every trial to reset stale states
       (self.action / self.d_goal_last / self.prev_abs_diff / self.min_dist_last across goals)
     - rf2o_laser_odometry + covariance_filter + ekf_node (lauched via launch_odom.py) are killed
       and restarted every trial. All planners use the ground truth odometry from /odom published by
@@ -61,6 +61,14 @@ from nav_msgs.msg import Odometry
 from x3_nav_interfaces.action import NavigateToGoal
 
 from ament_index_python.packages import get_package_share_directory
+
+# Classical (non-learned) planners: --planner name -> (package, executable). Each serves navigate_to_goal
+# with the same benchmark parameters (goal_tolerance, goal_timeout, max_lin_vel, max_angular_vel); its own
+# parameters go in through --planner-param.
+CLASSICAL_PLANNERS = {
+    "APF": ("x3_apf_planner", "apf_node"),
+    "DWA": ("x3_dwa_planner", "dwa_node"),
+}
 
 # ===== DATA STRUCTURE (config/result) =====
 @dataclass
@@ -113,7 +121,7 @@ class ManagedProcess:
     it (and any child node spawn) can be cleanly interrupted with a SIGINT.
 
     Use for the following, which should be restarted every trial:
-    - planner (policy_node/apf_node)
+    - planner (policy_node or a classical planner node)
     - launch_odom.py stack (rf2o + covariance_filter + ekf_node)
     '''
 
@@ -350,7 +358,7 @@ class TrialOrchestrator(Node):
 
     # ===== Navigation Planner Lifecycle =====
     def start_planner(self):
-        '''Restart policy_node (DRL) or apf_node, depending on self.cfg.planner'''
+        '''Restart policy_node (DRL) or a classical planner node, depending on self.cfg.planner'''
         if self.cfg.planner == "DRL":
             # TODO - design decision: should I also include model_name in the self.cfg
             cmd = [
@@ -365,10 +373,11 @@ class TrialOrchestrator(Node):
                 "-p", f"max_lin_vel:={self.cfg.max_lin_vel}",
                 "-p", f"max_angular_vel:={self.cfg.max_angular_vel}",
             ]
-        elif self.cfg.planner == "APF":
-            # TODO - design decision: should I also include d_safe, n_ray_groups, k_att, ... in self.cfg
+        elif self.cfg.planner in CLASSICAL_PLANNERS:
+            # planner-specific parameters (APF k_att, DWA alpha, ...) come in through cfg.planner_params
+            package, executable = CLASSICAL_PLANNERS[self.cfg.planner]
             cmd = [
-                "ros2", "run", "x3_apf_planner", "apf_node",
+                "ros2", "run", package, executable,
                 "--ros-args",
                 "--remap", f"__ns:=/{self.cfg.agent_name}",
                 "-p", "use_sim_time:=true",
@@ -638,7 +647,7 @@ class TrialOrchestrator(Node):
         os.makedirs(self.cfg.output_dir, exist_ok=True)
         if self.cfg.planner == "DRL":
             csv_filename = f"{self.cfg.world_name}_{self.cfg.drl_model_name}_{datetime.now():%Y%m%d_%H%M%S}.csv"
-        elif self.cfg.planner == "APF":
+        elif self.cfg.planner in CLASSICAL_PLANNERS:
             csv_filename = f"{self.cfg.world_name}_{self.cfg.planner}_{datetime.now():%Y%m%d_%H%M%S}.csv"
         else:
             raise ValueError(f"Unknown planner: {self.cfg.planner}")
@@ -680,7 +689,7 @@ def parse_arguments():
         choices=["world_1", "world_2", "world_3", "world_4", "world_5"]
     )
     parser.add_argument("--agent_name", default="agent0")
-    parser.add_argument("--planner", required=True, choices=["DRL", "APF"])
+    parser.add_argument("--planner", required=True, choices=["DRL", *CLASSICAL_PLANNERS])
     parser.add_argument("--output_dir", default="trial_results")
     parser.add_argument("--model", default=None,
                         help="DRL policy folder in x3_drl_policy/policies (default: TrialConfig.drl_model_name)")
