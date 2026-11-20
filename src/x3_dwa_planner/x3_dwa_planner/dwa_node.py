@@ -61,6 +61,13 @@ class DWAPlannerNode(Node):
         self.declare_parameter('beta', 1.0)                # clearance
         self.declare_parameter('gamma', 0.5)               # velocity
         self.declare_parameter('lidar_x_offset', 0.0405)    # x3_sensors.xacro
+        # The Gazebo X3 turns at about 0.63 of the commanded yaw rate (pose
+        # yaw against cmd_vel, personal_hub msc_thesis notes/
+        # dwa_gazebo_default_six_20261120.md); DWAConfig keeps Fox's 1.0.
+        # Not measured on the real robot.
+        self.declare_parameter('yaw_rate_gain', 0.63)
+        self.declare_parameter('stuck_speed', 0.03)
+        self.declare_parameter('stuck_clearance', 0.15)
 
         p = self.get_parameter
         self.agent_name = p('agent_name').value
@@ -91,6 +98,9 @@ class DWAPlannerNode(Node):
             alpha=float(p('alpha').value),
             beta=float(p('beta').value),
             gamma=float(p('gamma').value),
+            yaw_rate_gain=float(p('yaw_rate_gain').value),
+            stuck_speed=float(p('stuck_speed').value),
+            stuck_clearance=float(p('stuck_clearance').value),
         )
         # obstacles beyond this cannot touch any candidate's checked path
         self.points_max_dist = (self.cfg.clearance_cap + self.cfg.robot_radius
@@ -99,6 +109,7 @@ class DWAPlannerNode(Node):
         # last commanded velocity: the centre of the next dynamic window
         self._v_cmd = 0.0
         self._w_cmd = 0.0
+        self._escape = 0        # stuck escape direction, dwa_step's state
 
         # --- State storage ---
         self.latest_odom: Odometry | None = None
@@ -188,6 +199,7 @@ class DWAPlannerNode(Node):
             self.get_logger().warn('Waiting for odometry and LiDAR...')
             time.sleep(ctrl_period)
 
+        self._escape = 0
         x_prev = self.latest_odom.pose.pose.position.x
         y_prev = self.latest_odom.pose.pose.position.y
         total_distance = 0.0
@@ -259,7 +271,9 @@ class DWAPlannerNode(Node):
                 scan.ranges, scan.angle_increment, scan.range_max,
                 x_offset=self.lidar_x_offset,
                 max_dist=self.points_max_dist)
-            res = dwa_step(self._v_cmd, self._w_cmd, goal_r, points, self.cfg)
+            res = dwa_step(self._v_cmd, self._w_cmd, goal_r, points, self.cfg,
+                           self._escape)
+            self._escape = res.escape
             self._publish_cmd(res.v, res.w)
 
             feedback_msg.distance_to_goal = d_goal

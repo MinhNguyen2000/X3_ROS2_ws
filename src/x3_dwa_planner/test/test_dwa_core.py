@@ -144,17 +144,22 @@ def cylinder(cx, cy, r, n=80):
     return np.column_stack([cx + r * np.cos(a), cy + r * np.sin(a)])
 
 
-def test_does_not_freeze_beside_an_obstacle():
+@pytest.mark.parametrize('plant_gain', [1.0, 0.63])
+def test_does_not_freeze_beside_an_obstacle(plant_gain):
     # Gazebo smoke test, world_1 path1: a cylinder 50 degrees to the left,
     # its surface 0.30 m away, at robot_radius + safety_margin, and the
     # goal 1.5 m straight ahead. Every forward arc closes in, so only the
-    # stuck escape gets the robot moving. Simulated for 10 s with perfect
-    # tracking, it must reach the goal without entering robot_radius.
+    # stuck escape gets the robot moving. Simulated for 10 s (15 s for the
+    # slipping robot) with the robot turning at plant_gain times the
+    # command and DWA predicting the same gain, it must reach the goal
+    # without entering robot_radius.
+    cfg = DWAConfig(yaw_rate_gain=plant_gain)
     b = np.deg2rad(50.0)
     obs = cylinder(0.65 * np.cos(b), 0.65 * np.sin(b), 0.35)    # world
     goal = np.array([1.5, 0.0])
     x = y = th = v = w = 0.0
-    for _ in range(100):
+    esc = 0
+    for _ in range(100 if plant_gain == 1.0 else 150):
         c, s_ = np.cos(th), np.sin(th)
         rel = obs - [x, y]
         pts = np.column_stack([c * rel[:, 0] + s_ * rel[:, 1],
@@ -164,11 +169,11 @@ def test_does_not_freeze_beside_an_obstacle():
         if np.hypot(*g) <= 0.3:
             break
         res = dwa_step(v, w, (c * g[0] + s_ * g[1], -s_ * g[0] + c * g[1]),
-                       pts, CFG)
-        v, w = res.v, res.w
-        x += v * np.cos(th) * CFG.dt
-        y += v * np.sin(th) * CFG.dt
-        th += w * CFG.dt
+                       pts, cfg, esc)
+        v, w, esc = res.v, res.w, res.escape
+        x += v * np.cos(th) * cfg.dt
+        y += v * np.sin(th) * cfg.dt
+        th += plant_gain * w * cfg.dt
     assert np.hypot(*(goal - [x, y])) <= 0.3
 
 
@@ -181,3 +186,54 @@ def test_slow_tight_arc_cannot_creep_closer():
     cands = np.array([[0.016, 0.3], [0.0, 0.3]])
     _, admissible = evaluate(cands, np.array([0.0, 3.0]), pts, CFG)
     assert admissible.tolist() == [False, True]
+
+
+def test_yaw_rate_gain_scales_the_predicted_turn():
+    cfg = DWAConfig(yaw_rate_gain=0.5)
+    cands = np.array([[0.5, 1.0], [0.0, 1.0]])
+    end = rollout(cands, cfg)[:, -1, :]
+    assert end[0, 2] == pytest.approx(0.5 * cfg.horizon)
+    assert end[1, 2] == pytest.approx(0.5 * cfg.horizon)
+    # the commanded (0.5, 1.0) arc with gain 0.5 is the (0.5, 0.5) arc
+    assert arc_path(cands[:1], cfg) == pytest.approx(
+        arc_path(np.array([[0.5, 0.5]]), CFG))
+    # the window stays in commanded units
+    assert dynamic_window(0.0, 0.0, cfg) == dynamic_window(0.0, 0.0, CFG)
+
+
+def blocked_ahead():
+    """Wall 0.29 m ahead, inside the margin, nearest point ahead-left."""
+    return np.vstack([wall(0.30, -1.0, 1.0), [[0.27, 0.05]]])
+
+
+def test_stuck_escape_turns_away_from_the_nearest_obstacle():
+    res = dwa_step(0.0, 0.0, (3.0, 0.0), blocked_ahead(), CFG)
+    assert res.v == 0.0
+    assert res.w == pytest.approx(-CFG.ang_acc * CFG.dt)   # right
+    assert res.escape == -1
+
+
+def test_stuck_escape_fires_on_a_slow_creep():
+    res = dwa_step(0.02, 0.0, (3.0, 0.0), blocked_ahead(), CFG)
+    assert res.escape == -1 and res.v == 0.0
+
+
+def test_stuck_escape_holds_its_direction():
+    # once turning left, it keeps turning left and speeds the turn up,
+    # although the nearest obstacle is now on the left
+    res = dwa_step(0.0, 0.2, (3.0, 0.0), blocked_ahead(), CFG, escape=1)
+    assert res.escape == 1
+    assert res.w == pytest.approx(0.2 + CFG.ang_acc * CFG.dt)
+
+
+def test_stuck_escape_ends_when_driving_wins():
+    res = dwa_step(0.0, 0.0, (3.0, 0.0), np.zeros((0, 2)), CFG, escape=1)
+    assert res.escape == 0 and res.v > CFG.stuck_speed
+
+
+def test_no_escape_far_from_obstacles():
+    # at rest, goal behind, walls 1.5 m away: turn towards the goal
+    pts = np.vstack([wall(1.5, -2.0, 2.0), wall(-1.5, -2.0, 2.0)])
+    res = dwa_step(0.0, 0.0, (-2.0, -0.5), pts, CFG)
+    assert res.escape == 0
+    assert res.w < 0.0

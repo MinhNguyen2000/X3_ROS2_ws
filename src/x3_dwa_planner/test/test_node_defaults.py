@@ -17,12 +17,15 @@ def test_node_defaults_match_config():
     cfg = DWAConfig()
     checked = 0
     for f in fields(DWAConfig):
+        if f.name == 'yaw_rate_gain':
+            continue    # node: measured Gazebo value; DWAConfig: Fox's 1.0
         if f.name in found:
             value = getattr(cfg, f.name)
             literal = found[f.name]
             assert ('.' in literal) == isinstance(value, float), f.name
             assert float(literal) == value, f.name
             checked += 1
-    # max_lin_vel and the 14 DWA parameters (control_rate is checked below)
-    assert checked == 15
+    # max_lin_vel and 16 DWA parameters (control_rate is checked below)
+    assert checked == 17
+    assert float(found['yaw_rate_gain']) == 0.63
     assert float(found['control_rate']) == 1.0 / cfg.dt

@@ -38,6 +38,14 @@ class DWAConfig:
     alpha: float = 1.0              # heading weight
     beta: float = 1.0               # clearance weight
     gamma: float = 0.5              # velocity weight
+    # Motion model: the robot turns at yaw_rate_gain times the commanded yaw
+    # rate (1.0 = Fox's unicycle). Used only to predict paths; the window
+    # and the published command stay in commanded units.
+    yaw_rate_gain: float = 1.0
+    # Stuck escape: below stuck_speed, with the nearest obstacle within
+    # robot_radius + safety_margin + stuck_clearance, see dwa_step.
+    stuck_speed: float = 0.03       # m/s, under half of lin_acc * dt
+    stuck_clearance: float = 0.15   # m
 
 
 @dataclass(frozen=True)
@@ -48,6 +56,7 @@ class DWAResult:
     w: float
     n_candidates: int
     n_admissible: int
+    escape: int = 0     # stuck escape turning: +1 left, -1 right, 0 off
 
 
 def dynamic_window(v, w, cfg):
@@ -80,12 +89,13 @@ def rollout(cands, cfg):
     Poses of each candidate held constant over time, shape (N, T, 3).
 
     Exact arc integration from the origin; pose t is at time t * sim_dt,
-    t = 1..T, so the start pose is not included.
+    t = 1..T, so the start pose is not included. The robot is taken to turn
+    at yaw_rate_gain times the commanded yaw rate.
     """
     n_steps = max(1, int(round(cfg.horizon / cfg.sim_dt)))
     t = cfg.sim_dt * np.arange(1, n_steps + 1)          # (T,)
     v = cands[:, 0:1]                                   # (N, 1)
-    w = cands[:, 1:2]
+    w = cands[:, 1:2] * cfg.yaw_rate_gain
     yaw = w * t                                         # (N, T)
     straight = np.abs(w) < 1e-9
     w_safe = np.where(straight, 1.0, w)
@@ -98,7 +108,8 @@ def arc_path(cands, cfg):
     """
     Points along each candidate's circular path, shape (N, S, 2).
 
-    The path is the geometric arc of curvature w / v, sampled every
+    The path is the geometric arc of curvature yaw_rate_gain * w / v
+    (the curvature the robot actually drives), sampled every
     path_step metres up to clearance_cap, whatever the speed (Fox et al.
     1997 measure the distance to an obstacle along the curvature, not
     within a time horizon). A candidate with v = 0 turns on the spot and
@@ -107,7 +118,7 @@ def arc_path(cands, cfg):
     n = max(1, int(np.ceil(cfg.clearance_cap / cfg.path_step)))
     s = cfg.path_step * np.arange(1, n + 1)             # (S,)
     v = cands[:, 0:1]
-    w = cands[:, 1:2]
+    w = cands[:, 1:2] * cfg.yaw_rate_gain
     moving = np.abs(v) > 1e-9
     k = np.where(moving, w / np.where(moving, v, 1.0), 0.0)   # (N, 1)
     straight = np.abs(k) < 1e-9
@@ -201,7 +212,8 @@ def evaluate(cands, goal, points, cfg):
                     cfg.clearance_cap)
     v = cands[:, 0]
     admissible = np.abs(v) * cfg.dt + v ** 2 / (2.0 * cfg.lin_dec) <= dist
-    step = rollout(cands, DWAConfig(horizon=cfg.dt, sim_dt=cfg.dt))
+    step = rollout(cands, DWAConfig(horizon=cfg.dt, sim_dt=cfg.dt,
+                                    yaw_rate_gain=cfg.yaw_rate_gain))
     d_step = _distances(step[:, :1, :2], points)[:, 0]
     admissible &= (np.abs(v) < 1e-9) | (d_step > min(r_coll, d_now - 1e-6))
 
@@ -223,19 +235,26 @@ def evaluate(cands, goal, points, cfg):
     return score, admissible
 
 
-def dwa_step(v, w, goal, points, cfg):
+def dwa_step(v, w, goal, points, cfg, escape=0):
     """
     One DWA decision from the current (v, w), goal and obstacle points.
 
-    If no candidate is admissible, brake as hard as the window allows and
-    keep the current turn rate inside the window.
+    escape is the previous step's DWAResult.escape (0 at the start of a
+    goal). If no candidate is admissible, brake as hard as the window
+    allows and keep the current turn rate inside the window.
 
-    Stuck escape (as in the PythonRobotics DWA, Sakai et al. 2018,
+    Stuck escape (after the PythonRobotics DWA, Sakai et al. 2018,
     arXiv:1808.10703): at the collision radius with an obstacle in the
     front half, every forward arc closes in and is not admissible, and
-    turning in place costs heading, so the robot would stay at rest for
-    good. If it is at rest and the best command keeps it at rest, turn in
-    place at the window's limit, away from the nearest obstacle.
+    turning in place costs heading, so the robot can stay at rest or creep
+    for good. The PythonRobotics rule turns in place when the robot and the
+    best command are at rest. Here it fires when both are below stuck_speed
+    and the nearest obstacle is within robot_radius + safety_margin +
+    stuck_clearance: the robot turns in place at the window's limit, away
+    from the nearest obstacle, and keeps that direction on later steps
+    until the best command is faster than stuck_speed again. Holding the
+    direction lets the turn rate build up to max_ang_vel instead of
+    alternating sides.
     """
     window = dynamic_window(v, w, cfg)
     cands = sample_window(window, cfg)
@@ -244,11 +263,19 @@ def dwa_step(v, w, goal, points, cfg):
     if n_adm == 0:
         v_lo, _, w_lo, w_hi = window
         return DWAResult(v_lo, float(np.clip(w, w_lo, w_hi)),
-                         len(cands), 0)
+                         len(cands), 0, escape)
     best = int(np.argmax(score))
     v_best, w_best = float(cands[best, 0]), float(cands[best, 1])
-    if abs(v) < 1e-3 and abs(v_best) < 1e-3 and len(points):
-        _, _, w_lo, w_hi = window
-        nearest = points[np.argmin(np.hypot(points[:, 0], points[:, 1]))]
-        w_best = w_lo if nearest[1] > 0 else w_hi   # obstacle left: turn right
-    return DWAResult(v_best, w_best, len(cands), n_adm)
+    if abs(v) < cfg.stuck_speed and abs(v_best) < cfg.stuck_speed \
+            and len(points):
+        dist = np.hypot(points[:, 0], points[:, 1])
+        near = dist.min() <= (cfg.robot_radius + cfg.safety_margin
+                              + cfg.stuck_clearance)
+        if escape == 0 and near:
+            nearest = points[np.argmin(dist)]
+            escape = -1 if nearest[1] > 0 else 1   # obstacle left: turn right
+        if escape:
+            _, _, w_lo, w_hi = window
+            return DWAResult(0.0, w_hi if escape > 0 else w_lo,
+                             len(cands), n_adm, escape)
+    return DWAResult(v_best, w_best, len(cands), n_adm, 0)
