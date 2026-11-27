@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P6 round 2: score one APF gain set on the Gazebo tuning set, against the defaults (trial 0 of the study).
+"""P6 round 2: score one APF gain set (or, with --model DWA, one P16 DWA parameter set) on the Gazebo tuning set, against the defaults (trial 0 of the study).
 
 Protocol: personal_hub notes/apf_tuning_round2_protocol_20261113.md ("Objective"). Tuning set: multi-goal runs on
 7 worlds (1 run each) plus the goal-to-goal set of world_tune2_g2g (25 goals, each from the spawn); 58 legs or goals.
@@ -15,7 +15,7 @@ centre to any obstacle or wall surface along the recorded track).
 
 Library functions are pure (tables in, numbers out) and tested in test_p6_round2.py. The loaders read the manifest
 and the goal-to-goal folder of a trial label (paths below).
-Usage: scripts/metrics/p6_round2.py LABEL [--ref t000]   prints the evaluation of one trial label as JSON.
+Usage: scripts/metrics/p6_round2.py LABEL [--ref t000] [--model APF|DWA]   prints the evaluation of one trial label as JSON.
 """
 import argparse, glob, json, os, sys
 
@@ -38,15 +38,16 @@ PLANNED = {'world_tune_clutter': 5, 'world_tune_trap': 4, 'world_tune_gap': 4, '
            'world_tune2_bench_b': 5, 'world_tune2_corridor': 5, 'world_tune2_close': 5, G2G_WORLD: G2G_GOALS}
 N_UNITS = sum(PLANNED.values())                                       # 58
 MG_DIR = os.path.join(E.REPO, 'scripts', 'batch_runs')
-G2G_DIR = os.path.join(E.REPO, 'trial_results_p6r2')
+MODEL = 'APF'                                    # planner being tuned (--model); DWA for P16
+RUNS = {'APF': 'p6r2', 'DWA': 'p16dwa'}          # file tag of each planner's tuning runs
 
 
 def manifest_of(label):
-    return os.path.join(MG_DIR, f'manifest_p6r2_{label}.csv')
+    return os.path.join(MG_DIR, f'manifest_{RUNS[MODEL]}_{label}.csv')
 
 
 def g2g_dir_of(label):
-    return os.path.join(G2G_DIR, label, 'g2g')
+    return os.path.join(E.REPO, f'trial_results_{RUNS[MODEL]}', label, 'g2g')
 
 # ---------------------------------------------------------------------------------------------- clearance
 
@@ -142,13 +143,13 @@ def load_multigoal(label, worlds=MG_WORLDS):
     if not os.path.exists(path):
         return pd.DataFrame(columns=['world', 'unit', 'run_id', 'outcome', 'duration', 'spl_geo', 'clearance'])
     man, ok = M.load_runs([path])
-    ok = ok[ok['model'] == 'APF']
+    ok = ok[ok['model'] == MODEL]
     ok = ok[ok['world'].isin(worlds)]
     if ok.empty:
         return pd.DataFrame(columns=['world', 'unit', 'run_id', 'outcome', 'duration', 'spl_geo', 'clearance'])
     sp = {w: SPM.ShortestPath(w) for w in ok['world'].unique()}
     legs = M.legs_of(ok, sp)
-    legs = legs[legs['kind'] == legs['kind'].iloc[0]]                    # kinds_of gives one kind per APF row
+    legs = legs[legs['kind'] == legs['kind'].iloc[0]]                    # kinds_of gives one kind per APF or DWA row
     legs['unit'] = legs['path'] + ':' + legs['leg'].astype(str)
     legs['run_id'] = legs['world'] + ':' + legs['path'] + ':' + legs['rep'].astype(str)
     clr = {}
@@ -178,7 +179,7 @@ def load_g2g(label, folder=None, world=G2G_WORLD, n_goals=G2G_GOALS):
     outcome = np.where(ok, 'reached', df['failure_reason'].map(lambda m: E.failure_type(m) or 'other'))
     clr = []
     for r in df.itertuples():
-        f = os.path.join(folder, 'timeseries', f'{world}_APF_trial{int(r.trial_idx):03d}.json')
+        f = os.path.join(folder, 'timeseries', f'{world}_{MODEL}_trial{int(r.trial_idx):03d}.json')
         try:
             with open(f) as fh:
                 ts = json.load(fh)['gt_odom']
@@ -200,7 +201,10 @@ def main():
     ap.add_argument('label')
     ap.add_argument('--ref', default='t000')
     ap.add_argument('--partial', action='store_true', help='trial still running: no time-cap check')
+    ap.add_argument('--model', default='APF', choices=sorted(RUNS), help='planner being tuned')
     args = ap.parse_args()
+    global MODEL
+    MODEL = args.model
     res = evaluate(load_trial(args.label), load_trial(args.ref), final=not args.partial)
     print(json.dumps(res, indent=2, default=float))
 

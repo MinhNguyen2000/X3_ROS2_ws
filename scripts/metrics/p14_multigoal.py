@@ -49,6 +49,8 @@ BEST = {'01101': '1300', '01102': '1500', '01103': '1400',      # notes/a1_eval_
 def kinds_of(model):
     if model == 'APF':
         return 'apf', ['apf_rerun']
+    if model == 'DWA':
+        return 'dwa', ['dwa_rerun']
     _, sid, ckpt = model.split('_')
     g = GROUP.get(sid[:3])
     if g:
