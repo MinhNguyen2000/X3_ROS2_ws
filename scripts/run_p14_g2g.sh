@@ -6,8 +6,10 @@
 # (never deleted) and rerun. A watchdog kills a batch that adds no trial for 20 minutes.
 # Runs inside the dev container; on the host: docker exec relaxed_shaw bash <worktree>/scripts/run_p14_g2g.sh [stage]
 # Stages: a1_final, apf, a1_best, paper, all (in that order), or a single unit name (e.g. TD3_01101_1500, APF_run3).
+# P6 (scripts/run_p6_heldout.sh): units APF_default_runN (default gains) and APF_tuned_runN (gains from
+# APF_TUNED_ARGS, "--planner-param k:=v ..."), with OUT_ROOT set to their own results folder.
 WT=$(cd "$(dirname "$0")/.." && pwd)
-OUT_ROOT=$WT/trial_results_p14
+OUT_ROOT=${OUT_ROOT:-$WT/trial_results_p14}
 N_GOALS=139
 STAGE=${1:-all}
 source /opt/ros/humble/setup.bash && source "$WT/install/setup.bash"   # ROS setup files fail under set -u
@@ -73,6 +75,8 @@ for unit in $UNITS; do
     if [ -d "$out" ]; then mv "$out" "$OUT_ROOT/aborted/${unit}_$(date +%Y%m%d_%H%M%S)"; fi
     mkdir -p "$out"
     case $unit in
+        APF_tuned_*) [ -n "${APF_TUNED_ARGS:-}" ] || { echo "APF_TUNED_ARGS not set" >&2; exit 1; }
+                     args="--planner APF $APF_TUNED_ARGS" ;;
         APF_*) args="--planner APF" ;;
         TD3_011*) args="--planner DRL --model $unit --planner-param control_rate:=10.0" ;;
         TD3_*) args="--planner DRL --model $unit" ;;

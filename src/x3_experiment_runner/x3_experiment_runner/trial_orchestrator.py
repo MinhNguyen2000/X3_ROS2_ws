@@ -39,9 +39,12 @@ Per-trial output
 
 import argparse
 import csv
+import hashlib
+import importlib.util
 import json
 import math
 import os
+import re
 import signal
 import subprocess
 import time
@@ -114,6 +117,38 @@ class TrialResult:
     final_distance_to_goal:     float
     timeseries_log_path:        str = ""
     timestamp:                  str = field(default_factory=lambda: datetime.now().isoformat())
+    code_state:                 str = ""    # commit + planner source hash + parameter overrides (planner_code_state)
+
+
+# ===== CODE AND PARAMETER RECORD =====
+PLANNER_MODULES = {"DRL": "x3_drl_policy.policy_node", "APF": "x3_apf_planner.apf_node"}
+
+
+def planner_source(planner: str) -> str:
+    '''Real path of the planner node's source file (symlink-install points into src/).'''
+    return os.path.realpath(importlib.util.find_spec(PLANNER_MODULES[planner]).origin)
+
+
+def declared_parameters(source: str) -> set:
+    '''Parameter names the node declares (uncommented self.declare_parameter calls).'''
+    return set(re.findall(r"^\s*self\.declare_parameter\(\s*['\"](\w+)['\"]", open(source).read(), re.M))
+
+
+def planner_code_state(planner: str, cmd: list) -> str:
+    '''<git short HEAD>+<node file stem>:<sha1[:10]> [name:=value ...] with every -p override of the planner
+    command except use_sim_time and agent_name; parameters not listed take the node's defaults, which the source
+    hash identifies. In the dev container set GIT_DIR for a worktree, whose .git points to a host path.'''
+    src = planner_source(planner)
+    sha = hashlib.sha1(open(src, "rb").read()).hexdigest()[:10]
+    try:
+        head = subprocess.run(["git", "-C", os.path.dirname(src), "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, timeout=10).stdout.strip() or "nogit"
+    except Exception:
+        head = "nogit"
+    params = [cmd[i + 1] for i, c in enumerate(cmd[:-1]) if c == "-p"
+              and not cmd[i + 1].startswith(("use_sim_time:=", "agent_name:="))]
+    stem = os.path.splitext(os.path.basename(src))[0]
+    return f"{head}+{stem}:{sha} [{' '.join(params)}]"
 
 class ManagedProcess:
     '''
@@ -359,6 +394,13 @@ class TrialOrchestrator(Node):
     # ===== Navigation Planner Lifecycle =====
     def start_planner(self):
         '''Restart policy_node (DRL) or a classical planner node, depending on self.cfg.planner'''
+        cmd = self.planner_cmd()
+        self._planner_proc = ManagedProcess(cmd, f"planner_{self.cfg.planner}")
+        self._planner_proc.start()
+        self._wait_for_planner_ready()
+
+    def planner_cmd(self) -> list:
+        '''The `ros2 run` command of the planner node, with the extra planner_params last.'''
         if self.cfg.planner == "DRL":
             # TODO - design decision: should I also include model_name in the self.cfg
             cmd = [
@@ -391,10 +433,7 @@ class TrialOrchestrator(Node):
             raise ValueError(f"Unknown planner: {self.cfg.planner}")
         for param in self.cfg.planner_params:
             cmd += ["-p", param]
-
-        self._planner_proc = ManagedProcess(cmd, f"planner_{self.cfg.planner}")
-        self._planner_proc.start()
-        self._wait_for_planner_ready()
+        return cmd
 
     def stop_planner(self):
         '''Stop the planner ManagedProcess object (if exists)'''
@@ -656,6 +695,15 @@ class TrialOrchestrator(Node):
             self.cfg.output_dir,
             csv_filename,
         )
+        # record what runs: the planner command, its source hash, the commit and the parameter overrides
+        cmd = self.planner_cmd()
+        self.code_state = planner_code_state(self.cfg.planner, cmd)
+        with open(out_path[:-len(".csv")] + "_meta.json", "w") as f:
+            json.dump({"code_state": self.code_state, "planner_cmd": cmd,
+                       "planner_source": planner_source(self.cfg.planner),
+                       "planner_params": self.cfg.planner_params, "config": self.cfg.__dict__,
+                       "n_goals": len(goals), "started": datetime.now().isoformat()}, f, indent=2)
+        self.get_logger().info(f"code_state: {self.code_state}")
 
         results: list[TrialResult] = []
 
@@ -673,6 +721,7 @@ class TrialOrchestrator(Node):
                     f"goal=({goal['x']: .2f},{goal['y']: .2f})"
                 )
                 result = self.run_single_trial(idx, goal["x"], goal["y"])
+                result.code_state = self.code_state
                 results.append(result)
  
                 writer.writerow(result.__dict__)
@@ -685,8 +734,9 @@ class TrialOrchestrator(Node):
 def parse_arguments():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--world_name", default="world_1", help="Gazebo world name", 
-        choices=["world_1", "world_2", "world_3", "world_4", "world_5"]
+        "--world_name", default="world_1",
+        help="Gazebo world name; goals/goals_<world_name>.json must exist (world_1 to world_5, "
+             "world_tune2_g2g for the P6 round-2 tuning set)"
     )
     parser.add_argument("--agent_name", default="agent0")
     parser.add_argument("--planner", required=True, choices=["DRL", *CLASSICAL_PLANNERS])
@@ -714,6 +764,8 @@ def main():
 
     pkg_dir = get_package_share_directory("x3_experiment_runner")
     goals_path = os.path.join(pkg_dir, "goals", f"goals_{args.world_name}.json")
+    if not os.path.isfile(goals_path):
+        raise SystemExit(f"no goal set for world {args.world_name!r}: {goals_path} does not exist")
     goals = load_goals(goals_path)
 
     cfg = TrialConfig(
@@ -725,6 +777,12 @@ def main():
     )
     if args.model:
         cfg.drl_model_name = args.model
+
+    # a misspelt parameter name would be ignored by the node and the run would silently use its default
+    declared = declared_parameters(planner_source(cfg.planner))
+    unknown = [p for p in cfg.planner_params if p.split(":=", 1)[0] not in declared or ":=" not in p]
+    if unknown:
+        raise SystemExit(f"--planner-param not declared by the {cfg.planner} node (or not NAME:=VALUE): {unknown}")
 
     # TODO: this script assumes Gazebo + rsp + bridges + spawner +
     # controllers are ALREADY running (i.e. you've separately launched a
