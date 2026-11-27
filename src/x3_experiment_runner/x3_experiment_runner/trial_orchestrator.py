@@ -121,7 +121,9 @@ class TrialResult:
 
 
 # ===== CODE AND PARAMETER RECORD =====
-PLANNER_MODULES = {"DRL": "x3_drl_policy.policy_node", "APF": "x3_apf_planner.apf_node"}
+PLANNER_MODULES = {"DRL": "x3_drl_policy.policy_node", "APF": "x3_apf_planner.apf_node",
+                   "DWA": "x3_dwa_planner.dwa_node"}
+PLANNER_LIBS = {"DWA": ["x3_dwa_planner.dwa_core"]}     # library modules whose hash is recorded with the node's
 
 
 def planner_source(planner: str) -> str:
@@ -148,6 +150,10 @@ def planner_code_state(planner: str, cmd: list) -> str:
     params = [cmd[i + 1] for i, c in enumerate(cmd[:-1]) if c == "-p"
               and not cmd[i + 1].startswith(("use_sim_time:=", "agent_name:="))]
     stem = os.path.splitext(os.path.basename(src))[0]
+    for mod in PLANNER_LIBS.get(planner, []):
+        lib = os.path.realpath(importlib.util.find_spec(mod).origin)
+        stem_sha = hashlib.sha1(open(lib, "rb").read()).hexdigest()[:10]
+        sha += f"+{os.path.splitext(os.path.basename(lib))[0]}:{stem_sha}"
     return f"{head}+{stem}:{sha} [{' '.join(params)}]"
 
 class ManagedProcess:
