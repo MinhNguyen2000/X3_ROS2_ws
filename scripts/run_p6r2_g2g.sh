@@ -40,7 +40,7 @@ teardown() {
     sleep 5
     pkill -f "[t]rial_orchestrator.*$OUT"
     # the Gazebo processes of this instance only: they carry this instance's IGN_PARTITION in their environment
-    for pid in $(pgrep -f '[i]gn gazebo|[g]z sim|[r]f2o_laser_odometry|[e]kf_node|[c]ovariance_filter|[a]pf_node'); do
+    for pid in $(pgrep -f '[i]gn gazebo|[g]z sim|[r]f2o_laser_odometry|[e]kf_node|[c]ovariance_filter|[a]pf_node|[d]wa_node'); do
         tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep -qx "IGN_PARTITION=$IGN_PARTITION" && kill -INT "$pid"
     done
     sleep 3
