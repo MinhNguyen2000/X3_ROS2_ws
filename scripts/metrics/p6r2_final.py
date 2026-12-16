@@ -19,7 +19,7 @@ Protocol: personal_hub notes/apf_tuning_round2_protocol_20261113.md ("Final eval
 
 Every arm's manifest or units must carry one code_state with the expected gains and apf_node sha1 072cb1be1f.
 Library functions are pure and tested in test_p6r2_final.py.
-Usage: scripts/metrics/p6r2_final.py [test|seen|all] [--out scripts/metrics/output_p6r2_final] [--n-boot 10000]
+Usage: scripts/metrics/p6r2_final.py [test|seen|seen-mg|all] [--out scripts/metrics/output_p6r2_final] [--n-boot 10000]
 """
 import argparse, datetime, json, os, sys
 
@@ -232,7 +232,7 @@ def seen_g2g(out, n_boot, rng, gains):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument('part', nargs='?', default='all', choices=['test', 'seen', 'all'])
+    ap.add_argument('part', nargs='?', default='all', choices=['test', 'seen', 'seen-mg', 'all'])
     ap.add_argument('--out', default=os.path.join(HERE, 'output_p6r2_final'))
     ap.add_argument('--n-boot', type=int, default=10000)
     args = ap.parse_args()
@@ -244,8 +244,9 @@ def main():
                   bootstrap_rng_seed=SEED, gains=gains)
     if args.part in ('test', 'all'):
         result['test'] = test_set(args.out, args.n_boot, rng, gains)
-    if args.part in ('seen', 'all'):
+    if args.part in ('seen', 'seen-mg', 'all'):
         result['seen_multigoal'] = seen_multigoal(args.out, args.n_boot, rng, gains)
+    if args.part in ('seen', 'all'):
         result['seen_goal_to_goal'] = seen_g2g(args.out, args.n_boot, rng, gains)
     json.dump(result, open(os.path.join(args.out, 'meta.json' if args.part == 'all' else f'meta_{args.part}.json'),
                            'w'), indent=2, default=str)
