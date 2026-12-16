@@ -51,8 +51,8 @@ class PerWorld(unittest.TestCase):
 
 class Compare(unittest.TestCase):
     def run_compare(self, f_spl, d_spl, f_spec=None, d_spec=None):
-        pw = F.per_world(pd.concat([arm('F', f_spl, f_spec), arm('D', d_spl, d_spec)]))
-        return F.compare(pw, 2000, np.random.default_rng(0))
+        d = pd.concat([arm('F', f_spl, f_spec), arm('D', d_spl, d_spec)])
+        return F.compare(F.per_world(d), d, 2000, np.random.default_rng(0))
 
     def test_improvement(self):
         spl_d = {w: 0.80 + 0.005 * i for i, w in enumerate(WORLDS)}
@@ -84,6 +84,17 @@ class Compare(unittest.TestCase):
         d_spec = {w: R for w in WORLDS}
         c = self.run_compare(0.95, 0.8, f_spec, d_spec)
         self.assertFalse(c['criteria']['collisions_not_higher'])
+
+    def test_spl_criterion_uses_only_legs_both_reach(self):
+        d = pd.concat([arm('F', 0.0, {w: R for w in WORLDS}), arm('D', 0.0, {w: ['reached', 'timeout'] for w in WORLDS})])
+        hard = d['leg'] > 1
+        d.loc[d['outcome'] == 'reached', 'spl_geo'] = 0.90                 # D: leg 1 only
+        d.loc[(d['kind'] == 'F') & ~hard, 'spl_geo'] = 0.92                # F is higher on the shared leg
+        d.loc[(d['kind'] == 'F') & hard, 'spl_geo'] = 0.50                 # and also reaches harder ones
+        c = F.compare(F.per_world(d), d, 2000, np.random.default_rng(0))
+        self.assertAlmostEqual(c['differences']['spl_geo_reached']['mean'], 0.02)
+        self.assertTrue(c['criteria']['spl_interval_above_zero'])
+        self.assertLess(c['differences']['spl_geo_reached_own_legs']['mean'], 0)
 
     def test_bootstrap_is_reproducible_and_paired(self):
         a, b = pd.Series([0.9, 0.8, 0.7, 0.6]), pd.Series([0.8, 0.7, 0.6, 0.5])

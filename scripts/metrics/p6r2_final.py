@@ -7,7 +7,8 @@ Protocol: personal_hub notes/apf_tuning_round2_protocol_20261113.md ("Final eval
          Per (arm, world), pooled over the 5 repeats: goals reached (% of legs planned; a leg not attempted after a
          failure counts as a failure), run success, collisions and timeouts per 100 legs attempted, geodesic SPL over
          all legs and over reached legs. Summary: median [Q1, Q3] over worlds, and the pooled counts.
-         Paired comparison F - D and R - D per world; paired bootstrap over worlds (10,000 resamples, seed 0, 95 %
+         Paired comparison F - D and R - D per world, SPL of reached legs on the (world, leg) pairs both arms
+         reach; paired bootstrap over worlds (10,000 resamples, seed 0, 95 %
          percentile interval of the mean difference). F counts as an improvement only if (1) pooled collisions per
          100 legs of F are not higher than D's, (2) F's goals reached is not lower than D's in any world, (3) the
          interval of the SPL-of-reached-legs difference F - D lies above 0.
@@ -108,11 +109,23 @@ def paired_bootstrap(a, b, n_boot, rng):
     return dict(n=len(d), mean=float(d.mean()), lo=float(lo), hi=float(hi))
 
 
-def compare(pw, n_boot, rng, test='F', ref='D'):
+def shared_leg_spl(legs, test, ref):
+    """Per world, the mean SPL of test and of ref on the (world, leg) pairs that both reach in some repeat."""
+    m = legs[legs['outcome'] == 'reached'].groupby(['kind', 'world', 'leg'])['spl_geo'].mean().unstack('kind')
+    w = m[[test, ref]].dropna().groupby('world').mean()
+    return w[test], w[ref]
+
+
+def compare(pw, legs, n_boot, rng, test='F', ref='D'):
     """Paired comparison test - ref per world, and the three improvement criteria of the protocol."""
     t = pw[pw['kind'] == test].set_index('world')
     r = pw[pw['kind'] == ref].set_index('world')
-    rows = {m: paired_bootstrap(t[m], r[m], n_boot, rng) for m in PAIRED}
+    values = {m: (t[m], r[m]) for m in PAIRED}
+    values['spl_geo_reached'] = shared_leg_spl(legs, test, ref)        # protocol: paired by (world, leg)
+    rows = {m: paired_bootstrap(a, b, n_boot, rng) for m, (a, b) in values.items()}
+    # each arm's own reached legs, for information only (not a criterion)
+    rows['spl_geo_reached_own_legs'] = paired_bootstrap(t['spl_geo_reached'], r['spl_geo_reached'], n_boot,
+                                                        np.random.default_rng(SEED))
     pooled = lambda d: 100 * d['n_collision'].sum() / max(d['legs_attempted'].sum(), 1)
     worse = sorted(w for w in t.index.intersection(r.index) if t.loc[w, 'goals_reached'] < r.loc[w, 'goals_reached'])
     c1 = pooled(t) <= pooled(r)
@@ -150,7 +163,7 @@ def test_set(out, n_boot, rng, gains):
     legs = pd.concat(legs_all, ignore_index=True)
     pw = per_world(legs)
     summ = summary(pw)
-    comp = {f'{a}_vs_D': compare(pw, n_boot, rng, a, 'D') for a in ('F', 'R')}
+    comp = {f'{a}_vs_D': compare(pw, legs, n_boot, rng, a, 'D') for a in ('F', 'R')}
     runs = M.runs_of(legs)
     for name, df in {'test_legs.csv': legs, 'test_runs.csv': runs, 'test_per_world.csv': pw,
                      'test_summary.csv': summ}.items():
