@@ -166,9 +166,9 @@ def main():
     for ax, i in zip(axes, range(1, 11)):
         w = f'world_test_{i:02d}'
         gazebo_panel(ax, w, w, path=f'path1_{w}')
-    made.append(finish(fig, axes, 10, out, 'r2_final_gazebo_evaluation.png', 'Round 2  |  Final evaluation  |  Gazebo  |  evaluation (not run yet)',
-                       '10 fresh test worlds x 5 repeats x 3 arms (defaults, final pick, round-1 trial 75); no planner has run on them. '
-                       'The seen benchmarks of round 1 are added', head=0.14))
+    made.append(finish(fig, axes, 10, out, 'r2_final_gazebo_evaluation.png', 'Round 2  |  Final evaluation  |  Gazebo  |  evaluation',
+                       '10 fresh test worlds x 5 repeats x 3 arms (defaults, final pick, round-1 trial 75), 150 runs on 2026-12-16. '
+                       'Waypoint order shown, not the driven trajectories', head=0.14))
     for p in made:
         print(p)
 
