@@ -138,10 +138,10 @@ def compare(pw, legs, n_boot, rng, test='F', ref='D'):
 
 
 # ---------------------------------------------------------------------------------------------- loaders
-def load_arm(label, manifest, worlds=None):
+def load_arm(label, manifest, worlds=None, model='APF'):
     path = manifest if os.path.isabs(manifest) else os.path.join(BATCH, manifest)
     man, ok = M.load_runs([path])
-    ok = ok[ok['model'] == 'APF']
+    ok = ok[ok['model'] == model]
     if worlds is not None:
         ok = ok[ok['world'].isin(worlds)]
     sp = {w: ShortestPath(w, OBSTACLE_TOLERANCE) for w in sorted(ok['world'].unique())}
