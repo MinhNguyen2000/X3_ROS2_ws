@@ -91,6 +91,9 @@ class TrialConfig:
     velocity_zero_threshold:    float = 0.02   # make sure zero velocity after agent set pose teleport
     velocity_zero_timeout_s:    float = 5.0
     node_ready_timeout_s:       float = 15.0
+    # a goal is normally answered at once; the hangs seen so far never got an answer (cause unknown)
+    goal_reply_timeout_s:       float = 10.0
+    goal_attempts:              int   = 3
     output_dir:                 str = "trial_results"
     planner_params:             list = field(default_factory=list)  # extra "name:=value" ROS parameters
 
@@ -524,7 +527,7 @@ class TrialOrchestrator(Node):
         time.sleep(self.cfg.settle_steps_s)
 
     # ===== Single trial execution =====
-    def run_single_trial(self, trial_idx: int, goal_x: float, goal_y: float) -> TrialResult:
+    def run_single_trial(self, trial_idx: int, goal_x: float, goal_y: float) -> TrialResult | None:
         # Reset time-series buffers and TrialTimeseriesLogger
         self._gt_trajectory = []
         self.ts_logger.reset()
@@ -551,7 +554,10 @@ class TrialOrchestrator(Node):
         try: 
             self._logging_active = True
             send_future: Future = self._nav_client.send_goal_async(goal_msg)
-            rclpy.spin_until_future_complete(self, send_future)
+            rclpy.spin_until_future_complete(
+                self, send_future, timeout_sec=self.cfg.goal_reply_timeout_s)
+            if not send_future.done():
+                return None  # the planner never got the goal, so this is not a trial result
             goal_handle: ClientGoalHandle = send_future.result()
 
             # Failure mode 1 - Goal rejected by the action server
@@ -566,10 +572,10 @@ class TrialOrchestrator(Node):
                     straight_line_distance      = straight_line_distance,
                     success                     = False,
                     failure_reason              = "goal_rejected",
-                    distance_traveled_odom      = round(0.0, 3.0),
-                    distance_traveled_planner   = round(0.0, 3.0),
+                    distance_traveled_odom      = round(0.0, 3),
+                    distance_traveled_planner   = round(0.0, 3),
                     distance_diff_percent       = float("nan"),
-                    travel_time                 = round(0.0, 3.0),
+                    travel_time                 = round(0.0, 3),
                     final_distance_to_goal      = float("nan")
                 )
                 return self._finalize_trial(result)
@@ -578,7 +584,6 @@ class TrialOrchestrator(Node):
             rclpy.spin_until_future_complete(
                 self, result_future, timeout_sec=self.cfg.goal_timeout_s + 10.0
             )
-            self.get_logger().info(f"Total distance traveled: {result_future.result().result.total_distance: 5.3f}")
 
             travel_time = time.time() - start_time
 
@@ -599,15 +604,16 @@ class TrialOrchestrator(Node):
                     straight_line_distance      = straight_line_distance,
                     success                     = False, 
                     failure_reason              = "action_request_unfinished",
-                    distance_traveled_odom      = round(0.0, 3.0),
-                    distance_traveled_planner   = round(0.0, 3.0),
+                    distance_traveled_odom      = round(0.0, 3),
+                    distance_traveled_planner   = round(0.0, 3),
                     distance_diff_percent       = float("nan"),
-                    travel_time                 = round(travel_time, 3.0),
+                    travel_time                 = round(travel_time, 3),
                     final_distance_to_goal      = float("nan"),
                 )
                 return self._finalize_trial(result)
 
             nav_result: NavigateToGoal.Result = result_future.result().result
+            self.get_logger().info(f"Total distance traveled: {nav_result.total_distance: 5.3f}")
         finally:
             # Stop logging new samples as soon as the outcome is known to
             # prevent data from post-trial processes (teardown, scene reset)
@@ -687,6 +693,24 @@ class TrialOrchestrator(Node):
         _, x, y, _ = trajectory[-1]
         return math.hypot(goal_x - x, goal_y - y)
 
+    def run_goal(self, idx: int, n_goals: int, goal: dict) -> TrialResult:
+        '''One goal from a freshly reset scene, redone from the reset if the planner does not answer.'''
+        for attempt in range(1, self.cfg.goal_attempts + 1):
+            self.reset_scene_for_next_trial()
+            self.get_logger().info(
+                f"Goal [{idx + 1}/{n_goals}] | Planner={self.cfg.planner} | "
+                f"goal=({goal['x']: .2f},{goal['y']: .2f})"
+            )
+            result = self.run_single_trial(idx, goal["x"], goal["y"])
+            if result is not None:
+                return result
+            self.get_logger().warning(
+                f"No reply to goal {idx + 1} within {self.cfg.goal_reply_timeout_s} s "
+                f"(attempt {attempt} of {self.cfg.goal_attempts})"
+            )
+        raise RuntimeError(
+            f"planner never replied to goal {idx + 1} in {self.cfg.goal_attempts} attempts")
+
     # Run a batch of N trials
     def run_batch(self, goals: list[dict]):
         os.makedirs(self.cfg.output_dir, exist_ok=True)
@@ -721,12 +745,7 @@ class TrialOrchestrator(Node):
                 # TODO: wrap this in try/except so a single trial's exception (e.g. a failed teleport call) 
                 # doesn't kill the whole batch => log it as a failed trial and continue, but make sure the 
                 # exception is visible afterward (don't swallow silently).
-                self.reset_scene_for_next_trial()
-                self.get_logger().info(
-                    f"Goal [{idx + 1}/{len(goals)}] | Planner={self.cfg.planner} | "
-                    f"goal=({goal['x']: .2f},{goal['y']: .2f})"
-                )
-                result = self.run_single_trial(idx, goal["x"], goal["y"])
+                result = self.run_goal(idx, len(goals), goal)
                 result.code_state = self.code_state
                 results.append(result)
  
