@@ -7,15 +7,23 @@
 #
 #   scripts/run_p16dwa_final.sh test --dry-run   list the jobs; starts nothing (P16_SELECTION=<file> to try another pick)
 #   scripts/run_p16dwa_final.sh test             run them; finished jobs are skipped, so it resumes
+#   scripts/run_p16dwa_final.sh six [--dry-run]  same arms and repeats on the six seen report scenarios (world_1 path1..3,
+#                                                world_2, world_3, world_5; 60 runs); manifests manifest_p16dwa_six_{D,F}.csv.
+#                                                Seen data for DWA, protocol notes/dwa_tuning_protocol_20261127.md
 set -u
 HOST_WT=$(cd "$(dirname "$0")/.." && pwd)
 NAME=$(basename "$HOST_WT")
 WT=/X3_ROS2_ws/.claude/worktrees/$NAME
 REPS=5
 TEST_SC=$(for i in 01 02 03 04 05 06 07 08 09 10; do printf 'world_test_%s/path1 ' "$i"; done)
+SIX_SC="world_1/path1 world_1/path2 world_1/path3 world_2/path1 world_3/path1 world_5/path1"
 SELECTION=${P16_SELECTION:-$HOST_WT/scripts/batch_runs/p16dwa/selection.json}
 STAGE=${1:-}; shift || true
-[ "$STAGE" = test ] || { echo "usage: $0 test [--dry-run]" >&2; exit 1; }
+case "$STAGE" in
+    test) SC=$TEST_SC; MAN=final; WORLDS="world_test_01 world_test_02 world_test_03 world_test_04 world_test_05 world_test_06 world_test_07 world_test_08 world_test_09 world_test_10" ;;
+    six)  SC=$SIX_SC;  MAN=six;   WORLDS="world_1 world_2 world_3 world_5" ;;
+    *) echo "usage: $0 test|six [--dry-run]" >&2; exit 1 ;;
+esac
 DRY=; case " $* " in *" --dry-run "*) DRY=1 ;; esac
 
 [ -f "$SELECTION" ] || { echo "no selection at $SELECTION: run the search and 'tune_dwa_gazebo.py select' first" >&2; exit 1; }
@@ -34,9 +42,9 @@ if [ -z "$DRY" ]; then
         echo "uncommitted changes to the code these runs depend on; commit first" >&2; exit 1
     fi
     # both checked in the container, where the symlink install resolves
-    in_container "for i in 01 02 03 04 05 06 07 08 09 10; do \
-        test -e install/x3_description/share/x3_description/worlds/world_test_\$i.sdf || exit 1; done" \
-        || { echo "test worlds not installed in $NAME: build x3_description and x3_nav_bringup there" >&2; exit 1; }
+    in_container "for w in $WORLDS; do \
+        test -e install/x3_description/share/x3_description/worlds/\$w.sdf || exit 1; done" \
+        || { echo "worlds not installed in $NAME: build x3_description and x3_nav_bringup there" >&2; exit 1; }
     in_container "source install/setup.bash && ros2 pkg prefix rf2o_laser_odometry >/dev/null" \
         || { echo "rf2o not found: build $NAME with /X3_ROS2_ws/install/setup.bash sourced first" >&2; exit 1; }
 fi
@@ -44,9 +52,9 @@ fi
 for rep in $(seq 1 $REPS); do
     for arm in D F; do
         params=; [ "$arm" = F ] && params=$F_ARGS
-        echo "$(date +%F_%T) test set repeat $rep arm $arm"
+        echo "$(date +%F_%T) $STAGE set repeat $rep arm $arm"
         in_container "GZ_HEADLESS=1 python3 scripts/batch_multigoal.py \
-            --manifest scripts/batch_runs/manifest_p16dwa_final_$arm.csv --scenarios $TEST_SC \
+            --manifest scripts/batch_runs/manifest_p16dwa_${MAN}_$arm.csv --scenarios $SC \
             --classical DWA --only-model DWA --classical-reps $rep $params $*" || exit 1
     done
 done
