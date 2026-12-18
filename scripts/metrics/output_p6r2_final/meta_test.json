@@ -1,0 +1,154 @@
+{
+  "script": "scripts/metrics/p6r2_final.py",
+  "code_commit": "b03e21c8",
+  "generated": "2026-12-16T18:08:10",
+  "n_boot": 10000,
+  "bootstrap_rng_seed": 0,
+  "gains": {
+    "D": {
+      "k_att": 10.0,
+      "att_cap": 10.0,
+      "k_rep": 0.3,
+      "d_safe": 1.0,
+      "k_v": 1.0,
+      "k_w": 3.0
+    },
+    "F": {
+      "k_att": 8.44791952751152,
+      "att_cap": 8.866283785909589,
+      "k_rep": 0.21024111919478275,
+      "d_safe": 1.2844749056379832,
+      "k_v": 0.353875630335802,
+      "k_w": 3.0902185233699657
+    },
+    "R": {
+      "k_att": 21.205147245073306,
+      "att_cap": 3.5050783032501176,
+      "k_rep": 0.06440775856298206,
+      "d_safe": 0.6286279684070002,
+      "k_v": 0.3796020009110953,
+      "k_w": 3.383000596034297
+    }
+  },
+  "test": {
+    "meta": {
+      "D": {
+        "rows": 50,
+        "ok": 50,
+        "not_ok": 0,
+        "code_state": [
+          "68e14c1+apf_node:072cb1be1f [goal_tolerance:=0.3 obstacle_tolerance:=0.21 max_lin_vel:=0.5 max_angular_vel:=1.0 goal_timeout:=60.0 d_safe:=1.0 n_ray_groups:=18 k_att:=10.0 k_rep:=0.3 att_cap:=10.0 k_v:=1.0 k_w:=3.0]"
+        ]
+      },
+      "F": {
+        "rows": 50,
+        "ok": 50,
+        "not_ok": 0,
+        "code_state": [
+          "68e14c1+apf_node:072cb1be1f [goal_tolerance:=0.3 obstacle_tolerance:=0.21 max_lin_vel:=0.5 max_angular_vel:=1.0 goal_timeout:=60.0 d_safe:=1.2844749056379832 n_ray_groups:=18 k_att:=8.44791952751152 k_rep:=0.21024111919478275 att_cap:=8.866283785909589 k_v:=0.353875630335802 k_w:=3.0902185233699657]"
+        ]
+      },
+      "R": {
+        "rows": 50,
+        "ok": 50,
+        "not_ok": 0,
+        "code_state": [
+          "68e14c1+apf_node:072cb1be1f [goal_tolerance:=0.3 obstacle_tolerance:=0.21 max_lin_vel:=0.5 max_angular_vel:=1.0 goal_timeout:=60.0 d_safe:=0.6286279684070002 n_ray_groups:=18 k_att:=21.205147245073306 k_rep:=0.06440775856298206 att_cap:=3.5050783032501176 k_v:=0.3796020009110953 k_w:=3.383000596034297]"
+        ]
+      }
+    },
+    "issues": {
+      "D": [],
+      "F": [],
+      "R": []
+    },
+    "comparisons": {
+      "F_vs_D": {
+        "test": "F",
+        "ref": "D",
+        "differences": {
+          "goal_completion": {
+            "n": 10,
+            "mean": 9.6,
+            "lo": 0.0,
+            "hi": 23.6
+          },
+          "spl_geo_reached": {
+            "n": 10,
+            "mean": 0.013120795648932138,
+            "lo": 0.007874917090977353,
+            "hi": 0.01935982578875279
+          },
+          "collisions_per_100_legs": {
+            "n": 10,
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "spl_geo_reached_own_legs": {
+            "n": 10,
+            "mean": 0.006589268059010789,
+            "lo": -0.008276986709275206,
+            "hi": 0.016987914417471238
+          }
+        },
+        "collisions_per_100_legs": {
+          "test": 0.0,
+          "ref": 0.0
+        },
+        "worlds_with_fewer_goals": [
+          "world_test_09"
+        ],
+        "criteria": {
+          "collisions_not_higher": "True",
+          "success_not_lower_anywhere": false,
+          "spl_interval_above_zero": true
+        },
+        "improvement": false
+      },
+      "R_vs_D": {
+        "test": "R",
+        "ref": "D",
+        "differences": {
+          "goal_completion": {
+            "n": 10,
+            "mean": -2.4,
+            "lo": -28.4,
+            "hi": 18.0
+          },
+          "spl_geo_reached": {
+            "n": 9,
+            "mean": 0.04398632433876896,
+            "lo": 0.0333116596478851,
+            "hi": 0.055470591792200916
+          },
+          "collisions_per_100_legs": {
+            "n": 10,
+            "mean": 12.4,
+            "lo": 0.0,
+            "hi": 32.8
+          },
+          "spl_geo_reached_own_legs": {
+            "n": 9,
+            "mean": 0.0351773763872103,
+            "lo": 0.015231979106944415,
+            "hi": 0.05241792574808886
+          }
+        },
+        "collisions_per_100_legs": {
+          "test": 4.782608695652174,
+          "ref": 0.0
+        },
+        "worlds_with_fewer_goals": [
+          "world_test_10"
+        ],
+        "criteria": {
+          "collisions_not_higher": "False",
+          "success_not_lower_anywhere": false,
+          "spl_interval_above_zero": true
+        },
+        "improvement": false
+      }
+    }
+  }
+}

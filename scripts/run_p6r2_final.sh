@@ -42,10 +42,10 @@ print(' '.join(f'{sys.argv[2]} {k}:={v!r}' for k,v in c['gains'].items()))" "$HO
     esac
 }
 in_container() { docker exec relaxed_shaw bash -c "cd $WT && export GIT_DIR=/X3_ROS2_ws/.git/worktrees/$NAME && $1"; }
-need_worlds() {
+need_worlds() {    # checked in the container: the symlink install points to container paths
     case " $* " in *" --dry-run "*) return 0 ;; esac    # a dry run only lists jobs
     for i in 01 05 10; do
-        [ -e "$HOST_WT/install/x3_description/share/x3_description/worlds/world_test_$i.sdf" ] \
+        in_container "test -e install/x3_description/share/x3_description/worlds/world_test_$i.sdf" \
             || { echo "test worlds not installed: run '$0 install' first" >&2; exit 1; }
     done
 }
