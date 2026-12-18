@@ -87,6 +87,13 @@ class Plan(unittest.TestCase):
         self.assertIsNone(out['picked'])
         self.assertIn('no set beat the defaults', out['result'])
 
+    def test_ranking_anchors_the_tie_band_at_the_best_score(self):
+        from types import SimpleNamespace as N
+        mk = lambda n, v, c: N(number=n, value=v, user_attrs={'clearance': c})
+        # b is within 1e-4 of a, c within 1e-4 of b but not of a: c must not outrank a or b through the chain
+        a, b, c = mk(1, 1.00830, 0.26), mk(2, 1.00825, 0.27), mk(3, 1.00817, 0.99)
+        self.assertEqual([t.number for t in T._anchored_rank([c, b, a])], [2, 1, 3])
+
     def test_dry_run_runs(self):
         T.dry_run()
 

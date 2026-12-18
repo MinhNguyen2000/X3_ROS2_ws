@@ -183,19 +183,21 @@ def search(runner=run_trial, max_new=None):
 
 
 def ranked_feasible(study):
-    from functools import cmp_to_key
     cands = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE and t.number != 0
              and t.user_attrs.get('feasible')]
-    key = cmp_to_key(lambda a, b: -1 if _better(a, b) else (1 if _better(b, a) else 0))
-    return sorted(cands, key=key)
+    return _anchored_rank(cands)
 
 
-def _better(a, b):
-    ea = dict(score=a.value, clearance=a.user_attrs.get('clearance'))
-    eb = dict(score=b.value, clearance=b.user_attrs.get('clearance'))
-    if abs(ea['score'] - eb['score']) > 1e-4:
-        return ea['score'] > eb['score']
-    return (ea['clearance'] or 0.0) > (eb['clearance'] or 0.0)
+def _anchored_rank(cands, tie=1e-4):
+    # Pairwise "within tie, then clearance" is not transitive, so a chain of near-ties could lift a low score into the
+    # top. Anchor the band at the best remaining score instead: everything within tie of it is ordered by clearance.
+    left, out = sorted(cands, key=lambda t: -t.value), []
+    while left:
+        band = [t for t in left if left[0].value - t.value <= tie]
+        pick = max(band, key=lambda t: t.user_attrs.get('clearance') or 0.0)
+        out.append(pick)
+        left.remove(pick)
+    return out
 
 
 def select(runner=run_trial, reruns=3, top=3):
