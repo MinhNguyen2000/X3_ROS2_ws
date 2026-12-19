@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 '''
-Batch runner for multi-goal Gazebo evaluation of the TD3 (delta/direct) and APF planners.
+Batch runner for multi-goal Gazebo evaluation of the TD3 (delta/direct) and classical (APF, DWA) planners.
 
 For every job (planner/checkpoint x world x path x repeat) this launches a fresh Gazebo, the
 planner node, the goal sequence server and the goal sequence client, waits for the sequence to
@@ -15,6 +15,7 @@ Usage (from any shell; ROS 2 and the workspace are sourced internally):
     python3 scripts/batch_multigoal.py --only-model TD3_00386_1000 --only-scenario world_1/path1
     python3 scripts/batch_multigoal.py            # full batch, resumable
     python3 scripts/batch_multigoal.py --only-model APF --classical-param APF:k_att:=5.0 --manifest scripts/batch_runs/manifest_apf_x.csv
+    python3 scripts/batch_multigoal.py --classical DWA --only-model DWA --classical-param DWA:alpha:=2.0 --manifest scripts/batch_runs/manifest_dwa_x.csv
 '''
 import argparse
 import csv
@@ -74,10 +75,15 @@ POLICY_NODE = WS / 'src' / 'x3_drl_policy' / 'x3_drl_policy' / 'policy_node.py'
 #                  are passed unchecked and only the overrides are recorded
 # Job model and active_planner name = the key; job kind = the key in lower case.
 APF_NODE = WS / 'src' / 'x3_apf_planner' / 'x3_apf_planner' / 'apf_node.py'
+DWA_NODE = WS / 'src' / 'x3_dwa_planner' / 'x3_dwa_planner' / 'dwa_node.py'
+DWA_CORE = WS / 'src' / 'x3_dwa_planner' / 'x3_dwa_planner' / 'dwa_core.py'
 CLASSICAL = {
     'APF': dict(cmd=lambda p: 'ros2 run x3_apf_planner apf_node --ros-args '
                               + ''.join(f'-p {k}:={v} ' for k, v in p.items()) + f'--remap __ns:={NS}',
                 server_choice='apf', hash_files=[APF_NODE], declared=APF_NODE),
+    'DWA': dict(cmd=lambda p: 'ros2 run x3_dwa_planner dwa_node --ros-args '
+                              + ''.join(f'-p {k}:={v} ' for k, v in p.items()) + f'--remap __ns:={NS}',
+                server_choice='dwa', hash_files=[DWA_NODE, DWA_CORE], declared=DWA_NODE),
 }
 
 

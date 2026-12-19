@@ -35,7 +35,7 @@ class GoalSequenceServer(Node):
 
         # ===== ROS Parameters =====
         self.declare_parameter('agent_name', 'agent0')
-        self.declare_parameter('planner_choice', 'drl')        # choices - drl/apf
+        self.declare_parameter('planner_choice', 'drl')        # choices - drl/apf/dwa
 
         self.agent_name         = self.get_parameter('agent_name').value
         self.planner_choice     = self.get_parameter('planner_choice').value
