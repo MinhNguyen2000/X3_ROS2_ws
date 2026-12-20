@@ -7,8 +7,8 @@ per-unit aggregation, median [Q1, Q3] and bootstrap summary), so the numbers are
 Table multigoal_success. world_4/path1 is run but left out of the per-unit and summary outputs.
 
 Kinds:
-  - <group>_final: TD3_0SSxx_1500 with group a1 (011), a2dir (012), a2delta (013) or a2ad (014, asymmetric delta
-    bound); <group>_best: the
+  - <group>_final: TD3_0SSxx_1500 with group a1 (011), a2dir (012), a2delta (013), a2ad (014, asymmetric delta
+    bound), sacdir (015) or sacad (016, SAC with the asymmetric delta bound); <group>_best: the
     MuJoCo-selected checkpoint per seed (BEST below), a policy that is both counts in both rows, as
     extract_leg_metrics.py does;
   - apf_rerun: APF, one unit per repeat; direct_final_rerun: TD3_00396_1000 to TD3_00405_1000;
@@ -34,7 +34,7 @@ from shortest_path import OBSTACLE_TOLERANCE, ShortestPath
 
 MANIFEST = os.path.join(E.REPO, 'scripts', 'batch_runs', 'manifest_p14.csv')
 LOG_DIR = os.path.join(E.REPO, 'scripts', 'batch_runs', 'logs')
-GROUP = {'011': 'a1', '012': 'a2dir', '013': 'a2delta', '014': 'a2ad'}
+GROUP = {'011': 'a1', '012': 'a2dir', '013': 'a2delta', '014': 'a2ad', '015': 'sacdir', '016': 'sacad'}
 BEST = {'01101': '1300', '01102': '1500', '01103': '1400',      # notes/a1_eval_protocol_20261106.md, eval seed 11
         # notes/a2_mujoco_result_20261109.md, eval seed 11
         '01201': '1100', '01202': '1000', '01203': '1100', '01204': '1500', '01205': '1000',
@@ -43,7 +43,12 @@ BEST = {'01101': '1300', '01102': '1500', '01103': '1400',      # notes/a1_eval_
         '01306': '1500', '01307': '1400', '01308': '1300', '01309': '1500', '01310': '1500',
         # notes/a2_ad_mujoco_result_20261109.md, eval seed 11
         '01401': '1300', '01402': '1400', '01403': '1500', '01404': '1500', '01405': '1400',
-        '01406': '1300', '01407': '1500', '01408': '1500', '01409': '1500', '01410': '1300'}
+        '01406': '1300', '01407': '1500', '01408': '1500', '01409': '1500', '01410': '1300',
+        # notes/sac_eval_result_20261220.md, eval seed 11
+        '01501': '1100', '01502': '1500', '01503': '1400', '01504': '1400', '01505': '1500',
+        '01506': '1500', '01507': '1400', '01508': '1300', '01509': '1500', '01510': '1500',
+        '01601': '1200', '01602': '1500', '01603': '1300', '01604': '1500', '01605': '1400',
+        '01606': '1500', '01607': '1400', '01608': '1500', '01609': '1400', '01610': '1500'}
 
 
 def kinds_of(model):
@@ -156,7 +161,9 @@ def main():
     try:
         from scipy.stats import mannwhitneyu
         pairs = [('a2dir_final', 'apf_rerun'), ('a2delta_final', 'apf_rerun'), ('a2ad_final', 'apf_rerun'),
-                 ('a2ad_final', 'a2delta_final'), ('a2ad_final', 'a2dir_final')]  # notes/a2_ad_eval_protocol_20261109.md
+                 ('a2ad_final', 'a2delta_final'), ('a2ad_final', 'a2dir_final'),  # notes/a2_ad_eval_protocol_20261109.md
+                 ('sacdir_final', 'apf_rerun'), ('sacdir_final', 'a2dir_final'),   # notes/sac_gazebo_protocol_20261220.md
+                 ('sacad_final', 'apf_rerun'), ('sacad_final', 'a2ad_final'), ('sacad_final', 'sacdir_final')]
         for kind, vs in pairs:
             for m in ('goal_completion', 'spl_geo'):
                 x = units.loc[units['kind'] == kind, m].dropna()

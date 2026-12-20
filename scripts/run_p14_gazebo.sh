@@ -1,7 +1,7 @@
 #!/bin/bash
 # P14: Gazebo multi-goal batch for the A1 policies and the same-code controls (protocol: personal_hub notes/a1_gazebo_protocol_20261106.md).
 # Runs inside the dev container relaxed_shaw; resumable (batch_multigoal.py skips jobs already ok in the manifest).
-# Usage on the host: scripts/run_p14_gazebo.sh [a1|apf|paper|all|a2|a2dir|a2delta|paperdelta] [extra batch_multigoal.py args, e.g. --limit 1]
+# Usage on the host: scripts/run_p14_gazebo.sh [a1|apf|paper|all|a2|a2dir|a2delta|paperdelta|sac|sacdir|sacdelta] [extra batch_multigoal.py args, e.g. --limit 1]
 set -u
 STAGE=${1:-all}; shift || true
 WT=/X3_ROS2_ws/.claude/worktrees/p14-gazebo
@@ -41,6 +41,25 @@ fi
 if [ "$STAGE" = paperdelta ] || [ "$STAGE" = a2 ]; then    # paper TD3_delta Final at node defaults
     args=""; for i in $(seq 386 395); do args+=" --only-model TD3_00${i}_1000"; done
     run paperdelta "$A2BASE $args $*"
+fi
+# SAC batch (personal_hub notes/sac_gazebo_protocol_20261220.md; not part of "all"): stage sac runs sacdir and sacdelta in
+# that order into manifest_s1.csv. Final and Best of each seed, Best = Final listed once. The smoke test is
+# SAC_01501_1500 (sacdir) and SAC_01601_1500 (sacdelta) with "--only-scenario world_1/path1 --manifest
+# scripts/batch_runs/manifest_s1_smoke.csv" appended; smoke rows are not counted.
+SACDIR="SAC_01501_1500 SAC_01502_1500 SAC_01503_1500 SAC_01504_1500 SAC_01505_1500 SAC_01506_1500 SAC_01507_1500
+ SAC_01508_1500 SAC_01509_1500 SAC_01510_1500 SAC_01501_1100 SAC_01503_1400 SAC_01504_1400 SAC_01507_1400 SAC_01508_1300"
+SACDELTA="SAC_01601_1500 SAC_01602_1500 SAC_01603_1500 SAC_01604_1500 SAC_01605_1500 SAC_01606_1500 SAC_01607_1500
+ SAC_01608_1500 SAC_01609_1500 SAC_01610_1500 SAC_01601_1200 SAC_01603_1300 SAC_01605_1400 SAC_01607_1400 SAC_01609_1400"
+S1BASE="${BASE/manifest_p14.csv/manifest_s1.csv} --skip-apf"
+if [ "$STAGE" = sacdir ] || [ "$STAGE" = sac ]; then
+    args=""; for m in $SACDIR; do args+=" --extra-model $m --only-model $m"; done
+    run sacdir "$S1BASE $args --planner-param control_rate:=10.0 --planner-param action_mode:=direct $*"
+fi
+if [ "$STAGE" = sacdelta ] || [ "$STAGE" = sac ]; then    # asymmetric delta: 0.1 up, 0.2 down (policy_node delta_down)
+    args=""; for m in $SACDELTA; do args+=" --extra-model $m --only-model $m"; done
+    for x in control_rate:=10.0 action_mode:=delta delta_act_linear:=0.1 delta_act_angular:=0.1 \
+             delta_act_scale_linear:=1.0 delta_act_scale_angular:=1.0 delta_down:=0.2; do args+=" --planner-param $x"; done
+    run sacdelta "$S1BASE $args $*"
 fi
 if [ "$STAGE" = apf ] || [ "$STAGE" = all ]; then
     run apf "$BASE --only-model APF --apf-reps 5 $*"
