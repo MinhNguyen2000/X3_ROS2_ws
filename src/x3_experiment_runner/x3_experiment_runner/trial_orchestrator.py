@@ -39,9 +39,12 @@ Per-trial output
 
 import argparse
 import csv
+import hashlib
+import importlib.util
 import json
 import math
 import os
+import re
 import signal
 import subprocess
 import time
@@ -88,6 +91,9 @@ class TrialConfig:
     velocity_zero_threshold:    float = 0.02   # make sure zero velocity after agent set pose teleport
     velocity_zero_timeout_s:    float = 5.0
     node_ready_timeout_s:       float = 15.0
+    # a goal is normally answered at once; the hangs seen so far never got an answer (cause unknown)
+    goal_reply_timeout_s:       float = 10.0
+    goal_attempts:              int   = 3
     output_dir:                 str = "trial_results"
     planner_params:             list = field(default_factory=list)  # extra "name:=value" ROS parameters
 
@@ -114,6 +120,44 @@ class TrialResult:
     final_distance_to_goal:     float
     timeseries_log_path:        str = ""
     timestamp:                  str = field(default_factory=lambda: datetime.now().isoformat())
+    code_state:                 str = ""    # commit + planner source hash + parameter overrides (planner_code_state)
+
+
+# ===== CODE AND PARAMETER RECORD =====
+PLANNER_MODULES = {"DRL": "x3_drl_policy.policy_node", "APF": "x3_apf_planner.apf_node",
+                   "DWA": "x3_dwa_planner.dwa_node"}
+PLANNER_LIBS = {"DWA": ["x3_dwa_planner.dwa_core"]}     # library modules whose hash is recorded with the node's
+
+
+def planner_source(planner: str) -> str:
+    '''Real path of the planner node's source file (symlink-install points into src/).'''
+    return os.path.realpath(importlib.util.find_spec(PLANNER_MODULES[planner]).origin)
+
+
+def declared_parameters(source: str) -> set:
+    '''Parameter names the node declares (uncommented self.declare_parameter calls).'''
+    return set(re.findall(r"^\s*self\.declare_parameter\(\s*['\"](\w+)['\"]", open(source).read(), re.M))
+
+
+def planner_code_state(planner: str, cmd: list) -> str:
+    '''<git short HEAD>+<node file stem>:<sha1[:10]> [name:=value ...] with every -p override of the planner
+    command except use_sim_time and agent_name; parameters not listed take the node's defaults, which the source
+    hash identifies. In the dev container set GIT_DIR for a worktree, whose .git points to a host path.'''
+    src = planner_source(planner)
+    sha = hashlib.sha1(open(src, "rb").read()).hexdigest()[:10]
+    try:
+        head = subprocess.run(["git", "-C", os.path.dirname(src), "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, timeout=10).stdout.strip() or "nogit"
+    except Exception:
+        head = "nogit"
+    params = [cmd[i + 1] for i, c in enumerate(cmd[:-1]) if c == "-p"
+              and not cmd[i + 1].startswith(("use_sim_time:=", "agent_name:="))]
+    stem = os.path.splitext(os.path.basename(src))[0]
+    for mod in PLANNER_LIBS.get(planner, []):
+        lib = os.path.realpath(importlib.util.find_spec(mod).origin)
+        stem_sha = hashlib.sha1(open(lib, "rb").read()).hexdigest()[:10]
+        sha += f"+{os.path.splitext(os.path.basename(lib))[0]}:{stem_sha}"
+    return f"{head}+{stem}:{sha} [{' '.join(params)}]"
 
 class ManagedProcess:
     '''
@@ -359,6 +403,13 @@ class TrialOrchestrator(Node):
     # ===== Navigation Planner Lifecycle =====
     def start_planner(self):
         '''Restart policy_node (DRL) or a classical planner node, depending on self.cfg.planner'''
+        cmd = self.planner_cmd()
+        self._planner_proc = ManagedProcess(cmd, f"planner_{self.cfg.planner}")
+        self._planner_proc.start()
+        self._wait_for_planner_ready()
+
+    def planner_cmd(self) -> list:
+        '''The `ros2 run` command of the planner node, with the extra planner_params last.'''
         if self.cfg.planner == "DRL":
             # TODO - design decision: should I also include model_name in the self.cfg
             cmd = [
@@ -391,10 +442,7 @@ class TrialOrchestrator(Node):
             raise ValueError(f"Unknown planner: {self.cfg.planner}")
         for param in self.cfg.planner_params:
             cmd += ["-p", param]
-
-        self._planner_proc = ManagedProcess(cmd, f"planner_{self.cfg.planner}")
-        self._planner_proc.start()
-        self._wait_for_planner_ready()
+        return cmd
 
     def stop_planner(self):
         '''Stop the planner ManagedProcess object (if exists)'''
@@ -479,7 +527,7 @@ class TrialOrchestrator(Node):
         time.sleep(self.cfg.settle_steps_s)
 
     # ===== Single trial execution =====
-    def run_single_trial(self, trial_idx: int, goal_x: float, goal_y: float) -> TrialResult:
+    def run_single_trial(self, trial_idx: int, goal_x: float, goal_y: float) -> TrialResult | None:
         # Reset time-series buffers and TrialTimeseriesLogger
         self._gt_trajectory = []
         self.ts_logger.reset()
@@ -506,7 +554,10 @@ class TrialOrchestrator(Node):
         try: 
             self._logging_active = True
             send_future: Future = self._nav_client.send_goal_async(goal_msg)
-            rclpy.spin_until_future_complete(self, send_future)
+            rclpy.spin_until_future_complete(
+                self, send_future, timeout_sec=self.cfg.goal_reply_timeout_s)
+            if not send_future.done():
+                return None  # the planner never got the goal, so this is not a trial result
             goal_handle: ClientGoalHandle = send_future.result()
 
             # Failure mode 1 - Goal rejected by the action server
@@ -521,10 +572,10 @@ class TrialOrchestrator(Node):
                     straight_line_distance      = straight_line_distance,
                     success                     = False,
                     failure_reason              = "goal_rejected",
-                    distance_traveled_odom      = round(0.0, 3.0),
-                    distance_traveled_planner   = round(0.0, 3.0),
+                    distance_traveled_odom      = round(0.0, 3),
+                    distance_traveled_planner   = round(0.0, 3),
                     distance_diff_percent       = float("nan"),
-                    travel_time                 = round(0.0, 3.0),
+                    travel_time                 = round(0.0, 3),
                     final_distance_to_goal      = float("nan")
                 )
                 return self._finalize_trial(result)
@@ -533,7 +584,6 @@ class TrialOrchestrator(Node):
             rclpy.spin_until_future_complete(
                 self, result_future, timeout_sec=self.cfg.goal_timeout_s + 10.0
             )
-            self.get_logger().info(f"Total distance traveled: {result_future.result().result.total_distance: 5.3f}")
 
             travel_time = time.time() - start_time
 
@@ -554,15 +604,16 @@ class TrialOrchestrator(Node):
                     straight_line_distance      = straight_line_distance,
                     success                     = False, 
                     failure_reason              = "action_request_unfinished",
-                    distance_traveled_odom      = round(0.0, 3.0),
-                    distance_traveled_planner   = round(0.0, 3.0),
+                    distance_traveled_odom      = round(0.0, 3),
+                    distance_traveled_planner   = round(0.0, 3),
                     distance_diff_percent       = float("nan"),
-                    travel_time                 = round(travel_time, 3.0),
+                    travel_time                 = round(travel_time, 3),
                     final_distance_to_goal      = float("nan"),
                 )
                 return self._finalize_trial(result)
 
             nav_result: NavigateToGoal.Result = result_future.result().result
+            self.get_logger().info(f"Total distance traveled: {nav_result.total_distance: 5.3f}")
         finally:
             # Stop logging new samples as soon as the outcome is known to
             # prevent data from post-trial processes (teardown, scene reset)
@@ -642,6 +693,24 @@ class TrialOrchestrator(Node):
         _, x, y, _ = trajectory[-1]
         return math.hypot(goal_x - x, goal_y - y)
 
+    def run_goal(self, idx: int, n_goals: int, goal: dict) -> TrialResult:
+        '''One goal from a freshly reset scene, redone from the reset if the planner does not answer.'''
+        for attempt in range(1, self.cfg.goal_attempts + 1):
+            self.reset_scene_for_next_trial()
+            self.get_logger().info(
+                f"Goal [{idx + 1}/{n_goals}] | Planner={self.cfg.planner} | "
+                f"goal=({goal['x']: .2f},{goal['y']: .2f})"
+            )
+            result = self.run_single_trial(idx, goal["x"], goal["y"])
+            if result is not None:
+                return result
+            self.get_logger().warning(
+                f"No reply to goal {idx + 1} within {self.cfg.goal_reply_timeout_s} s "
+                f"(attempt {attempt} of {self.cfg.goal_attempts})"
+            )
+        raise RuntimeError(
+            f"planner never replied to goal {idx + 1} in {self.cfg.goal_attempts} attempts")
+
     # Run a batch of N trials
     def run_batch(self, goals: list[dict]):
         os.makedirs(self.cfg.output_dir, exist_ok=True)
@@ -656,6 +725,15 @@ class TrialOrchestrator(Node):
             self.cfg.output_dir,
             csv_filename,
         )
+        # record what runs: the planner command, its source hash, the commit and the parameter overrides
+        cmd = self.planner_cmd()
+        self.code_state = planner_code_state(self.cfg.planner, cmd)
+        with open(out_path[:-len(".csv")] + "_meta.json", "w") as f:
+            json.dump({"code_state": self.code_state, "planner_cmd": cmd,
+                       "planner_source": planner_source(self.cfg.planner),
+                       "planner_params": self.cfg.planner_params, "config": self.cfg.__dict__,
+                       "n_goals": len(goals), "started": datetime.now().isoformat()}, f, indent=2)
+        self.get_logger().info(f"code_state: {self.code_state}")
 
         results: list[TrialResult] = []
 
@@ -667,12 +745,8 @@ class TrialOrchestrator(Node):
                 # TODO: wrap this in try/except so a single trial's exception (e.g. a failed teleport call) 
                 # doesn't kill the whole batch => log it as a failed trial and continue, but make sure the 
                 # exception is visible afterward (don't swallow silently).
-                self.reset_scene_for_next_trial()
-                self.get_logger().info(
-                    f"Goal [{idx + 1}/{len(goals)}] | Planner={self.cfg.planner} | "
-                    f"goal=({goal['x']: .2f},{goal['y']: .2f})"
-                )
-                result = self.run_single_trial(idx, goal["x"], goal["y"])
+                result = self.run_goal(idx, len(goals), goal)
+                result.code_state = self.code_state
                 results.append(result)
  
                 writer.writerow(result.__dict__)
@@ -685,8 +759,9 @@ class TrialOrchestrator(Node):
 def parse_arguments():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--world_name", default="world_1", help="Gazebo world name", 
-        choices=["world_1", "world_2", "world_3", "world_4", "world_5"]
+        "--world_name", default="world_1",
+        help="Gazebo world name; goals/goals_<world_name>.json must exist (world_1 to world_5, "
+             "world_tune2_g2g for the P6 round-2 tuning set)"
     )
     parser.add_argument("--agent_name", default="agent0")
     parser.add_argument("--planner", required=True, choices=["DRL", *CLASSICAL_PLANNERS])
@@ -714,6 +789,8 @@ def main():
 
     pkg_dir = get_package_share_directory("x3_experiment_runner")
     goals_path = os.path.join(pkg_dir, "goals", f"goals_{args.world_name}.json")
+    if not os.path.isfile(goals_path):
+        raise SystemExit(f"no goal set for world {args.world_name!r}: {goals_path} does not exist")
     goals = load_goals(goals_path)
 
     cfg = TrialConfig(
@@ -725,6 +802,12 @@ def main():
     )
     if args.model:
         cfg.drl_model_name = args.model
+
+    # a misspelt parameter name would be ignored by the node and the run would silently use its default
+    declared = declared_parameters(planner_source(cfg.planner))
+    unknown = [p for p in cfg.planner_params if p.split(":=", 1)[0] not in declared or ":=" not in p]
+    if unknown:
+        raise SystemExit(f"--planner-param not declared by the {cfg.planner} node (or not NAME:=VALUE): {unknown}")
 
     # TODO: this script assumes Gazebo + rsp + bridges + spawner +
     # controllers are ALREADY running (i.e. you've separately launched a
