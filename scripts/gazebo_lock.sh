@@ -10,10 +10,11 @@
 GZ_LOCK=${GZ_LOCK:-/tmp/gazebo_busy.lock}
 GZ_PROC_RE=${GZ_PROC_RE:-'[i]gn gazebo|[g]z sim|[g]azebo[.]launch|[t]rial_orchestrator|[b]atch_multigoal[.]py|[g]oal_sequence_(server|client)'}
 
-gz_other_procs() {  # matching processes that are not this shell or one of its ancestors
+gz_other_procs() {  # matching processes that are not this shell, its ancestors or its descendants
     ps -eo pid=,ppid=,args= | awk -v me=$$ -v re="$GZ_PROC_RE" '
         { ppid[$1] = $2; line[$1] = $0 }
         END { for (p = me; p > 1; p = ppid[p]) skip[p] = 1
+              for (p in line) for (q = p; q > 1; q = ppid[q]) if (q == me) { skip[p] = 1; break }   # our own subshells
               for (p in line) if (!(p in skip) && line[p] ~ re) print line[p] }'
 }
 
