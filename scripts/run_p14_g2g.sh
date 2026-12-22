@@ -73,6 +73,7 @@ teardown() {
     GZ_PID=
 }
 
+source "$WT/scripts/gazebo_lock.sh"; gz_lock_acquire "run_p14_g2g.sh $STAGE" || exit 75   # one Gazebo batch at a time
 mkdir -p "$OUT_ROOT/aborted"
 for unit in $UNITS; do
   out=$OUT_ROOT/$unit

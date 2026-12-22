@@ -8,7 +8,13 @@ WT=/X3_ROS2_ws/.claude/worktrees/p14-gazebo
 A1="TD3_01101_1500 TD3_01102_1500 TD3_01103_1500 TD3_01101_1300 TD3_01103_1400"
 SC="world_1/path1 world_1/path2 world_1/path3 world_2/path1 world_3/path1 world_4/path1 world_5/path1"
 BASE="GZ_HEADLESS=1 python3 scripts/batch_multigoal.py --manifest scripts/batch_runs/manifest_p14.csv --scenarios $SC"
-run() { echo "$(date +%F_%T) stage $1"; docker exec relaxed_shaw bash -c "cd $WT && $2"; }
+# One Gazebo batch at a time (scripts/gazebo_lock.sh): the lock is taken inside the container; exit 75 = Gazebo busy.
+run() {
+    echo "$(date +%F_%T) stage $1"
+    docker exec relaxed_shaw bash -c "source $WT/scripts/gazebo_lock.sh; gz_lock_acquire 'run_p14_gazebo.sh $1' || exit 75; cd $WT && $2"
+    rc=$?
+    if [ $rc = 75 ]; then echo "$(date +%F_%T) stage $1 not started: Gazebo is busy"; exit 75; fi
+}
 if [ "$STAGE" = a1 ] || [ "$STAGE" = all ]; then
     args=""; for m in $A1; do args+=" --extra-model $m --only-model $m"; done
     run a1 "$BASE --skip-apf $args --planner-param control_rate:=10.0 $*"
