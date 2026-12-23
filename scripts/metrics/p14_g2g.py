@@ -11,7 +11,9 @@ Kinds:
   - apf_rerun: APF_run1..5, one unit per repeat; direct_final_rerun: TD3_00396_1000 to TD3_00405_1000.
   - A2 batch (notes/a2_g2g_protocol_20261113.md): a2dir_final TD3_012<seed>_1500, a2ad_final TD3_014<seed>_1500,
     apf_a2_rerun APF_a2_run1..5 (APF rerun alongside the A2 batch). With scipy available, a two-sided Mann-Whitney U
-    test over units is written to mwu.csv for the protocol's pairs.
+    test over units is written to mwu.csv for the protocols' pairs.
+  - SAC batch (notes/sac_g2g_protocol_20261222.md): sacdir_final SAC_015<seed>_1500, sacad_final SAC_016<seed>_1500,
+    apf_sac_rerun APF_sac_run1..5.
 The published units (scripts/metrics/output/g2g_units.csv, kinds apf and direct_final) are added to the summary
 as apf_paper and direct_final_paper when that file exists. Units with an incomplete CSV are left out and listed.
 
@@ -38,9 +40,14 @@ BEST = {'101': '1300', '102': '1500', '103': '1400'}     # notes/a1_eval_protoco
 def kinds_of(unit):
     if unit.startswith('APF_a2_'):
         return 'apf', ['apf_a2_rerun']
+    if unit.startswith('APF_sac_'):
+        return 'apf', ['apf_sac_rerun']
     if unit.startswith('APF_'):
         return 'apf', ['apf_rerun']
-    _, sid, ckpt = unit.split('_')
+    algo, sid, ckpt = unit.split('_')
+    if algo == 'SAC':
+        k = {'015': 'sacdir', '016': 'sacad'}[sid[:3]]
+        return k, [k + '_final'] if ckpt == '1500' else []
     if sid.startswith('012') or sid.startswith('014'):
         return ('a2dir', ['a2dir_final']) if sid.startswith('012') else ('a2ad', ['a2ad_final'])
     if sid.startswith('011'):
@@ -113,7 +120,10 @@ def main():
     try:
         from scipy.stats import mannwhitneyu
         pairs = [('a2dir_final', 'apf_a2_rerun'), ('a2ad_final', 'apf_a2_rerun'),
-                 ('a2ad_final', 'a2dir_final')]          # notes/a2_g2g_protocol_20261113.md
+                 ('a2ad_final', 'a2dir_final'),          # notes/a2_g2g_protocol_20261113.md
+                 ('sacdir_final', 'apf_sac_rerun'), ('sacad_final', 'apf_sac_rerun'),
+                 ('sacdir_final', 'a2dir_final'), ('sacad_final', 'a2ad_final'),
+                 ('sacad_final', 'sacdir_final')]        # notes/sac_g2g_protocol_20261222.md
         for kind, vs in pairs:
             for m in ('success_rate', 'n_collision', 'spl_geo'):
                 x = units.loc[units['kind'] == kind, m].dropna()

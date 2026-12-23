@@ -9,6 +9,9 @@
 # Stage a2 (not part of "all"; protocol: personal_hub notes/a2_g2g_protocol_20261113.md): A2 direct Final
 # (TD3_012xx_1500), asymmetric delta Final (TD3_014xx_1500) and a fresh APF rerun (APF_a2_run1..5), interleaved;
 # TD3_01401_1500 first as the smoke test.
+# Stage sac (not part of "all"; protocol: personal_hub notes/sac_g2g_protocol_20261222.md): SAC direct Final
+# (SAC_015xx_1500), SAC asymmetric delta Final (SAC_016xx_1500) and a fresh APF rerun (APF_sac_run1..5),
+# interleaved; SAC_01601_1500 first as the smoke test.
 WT=$(cd "$(dirname "$0")/.." && pwd)
 OUT_ROOT=$WT/trial_results_p14
 N_GOALS=139
@@ -27,8 +30,12 @@ A2="TD3_01401_1500 APF_a2_run1 TD3_01201_1500 TD3_01202_1500 TD3_01402_1500 APF_
  TD3_01204_1500 TD3_01404_1500 APF_a2_run3 TD3_01205_1500 TD3_01405_1500 TD3_01206_1500 TD3_01406_1500 APF_a2_run4
  TD3_01207_1500 TD3_01407_1500 TD3_01208_1500 TD3_01408_1500 APF_a2_run5 TD3_01209_1500 TD3_01409_1500 TD3_01210_1500
  TD3_01410_1500"
+SAC="SAC_01601_1500 APF_sac_run1 SAC_01501_1500 SAC_01502_1500 SAC_01602_1500 APF_sac_run2 SAC_01503_1500 SAC_01603_1500
+ SAC_01504_1500 SAC_01604_1500 APF_sac_run3 SAC_01505_1500 SAC_01605_1500 SAC_01506_1500 SAC_01606_1500 APF_sac_run4
+ SAC_01507_1500 SAC_01607_1500 SAC_01508_1500 SAC_01608_1500 APF_sac_run5 SAC_01509_1500 SAC_01609_1500 SAC_01510_1500
+ SAC_01610_1500"
 case $STAGE in
-    a1_final) UNITS=$A1_FINAL ;; apf) UNITS=$APF ;; a1_best) UNITS=$A1_BEST ;; paper) UNITS=$PAPER ;; a2) UNITS=$A2 ;;
+    a1_final) UNITS=$A1_FINAL ;; apf) UNITS=$APF ;; a1_best) UNITS=$A1_BEST ;; paper) UNITS=$PAPER ;; a2) UNITS=$A2 ;; sac) UNITS=$SAC ;;
     all) UNITS="$A1_FINAL $APF $A1_BEST $PAPER" ;; *) UNITS=$STAGE ;;
 esac
 
@@ -84,8 +91,9 @@ for unit in $UNITS; do
     case $unit in
         APF_*) args="--planner APF" ;;
         TD3_011*) args="--planner DRL --model $unit --planner-param control_rate:=10.0" ;;
+        SAC_015*) args="--planner DRL --model $unit --planner-param control_rate:=10.0 --planner-param action_mode:=direct" ;;
         TD3_012*) args="--planner DRL --model $unit --planner-param control_rate:=10.0 --planner-param action_mode:=direct" ;;
-        TD3_014*) args="--planner DRL --model $unit"
+        TD3_014*|SAC_016*) args="--planner DRL --model $unit"
                   for x in control_rate:=10.0 action_mode:=delta delta_act_linear:=0.1 delta_act_angular:=0.1 \
                            delta_act_scale_linear:=1.0 delta_act_scale_angular:=1.0 delta_down:=0.2; do
                       args+=" --planner-param $x"; done ;;
